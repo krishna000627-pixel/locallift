@@ -21,10 +21,11 @@
     "areaServed": ["India", "UAE", "United Kingdom", "Canada", "Australia"]
   }
   </script>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     body {
       font-family: 'Space Grotesk', system-ui, sans-serif;
@@ -32,7 +33,7 @@
       color: #faf8f5;
     }
     .font-serif-display { font-family: 'Instrument Serif', Georgia, serif; }
-    .font-mono-label { font-family: 'JetBrains Mono', monospace; }
+    .font-mono-label { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     section[id] { scroll-margin-top: 84px; }
     .marquee-track {
       display: flex;
@@ -178,7 +179,7 @@
           <span class="text-white font-bold">Live</span>
         </div>
         <a id="demoImgLink" href="/demos/dental/">
-          <img id="demoImg" src="assets/dental.jpg" alt="Industry Demo Preview" loading="lazy" class="w-full h-auto max-w-full object-cover hover:scale-[1.01] transition duration-300" />
+          <img id="demoImg" src="assets/dental.jpg" alt="Industry Demo Preview" loading="lazy" decoding="async" class="w-full h-auto max-w-full object-cover hover:scale-[1.01] transition duration-300" />
         </a>
       </div>
       <div class="lg:col-span-5 space-y-4">
@@ -277,7 +278,7 @@
           </div>
         </div>
         <div class="rounded-2xl overflow-hidden border border-white/10">
-          <img src="assets/hero.jpg" alt="LocalLift Studio Workspace" loading="lazy" class="w-full h-44 object-cover" />
+          <img src="assets/hero.jpg" alt="LocalLift Studio Workspace" loading="lazy" decoding="async" class="w-full h-44 object-cover" />
         </div>
       </div>
     </div>
