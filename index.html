@@ -54,6 +54,15 @@
       border-color: #c8ff00;
     }
     details[open] summary svg { transform: rotate(45deg); }
+    .shimmer-box {
+      background: linear-gradient(90deg, #121215 25%, #1e1e24 50%, #121215 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+    }
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#c8ff00] selection:text-zinc-950">
@@ -169,17 +178,21 @@
 
     <div id="demoPreviewCard" class="brutal-card rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
       <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-white/15 bg-zinc-950">
-        <div class="px-4 py-2.5 bg-zinc-950 border-b border-white/10 flex items-center justify-between text-[11px] text-zinc-400">
-          <div class="flex items-center gap-1.5">
+        <div class="px-3.5 py-2.5 bg-zinc-950 border-b border-white/10 flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+          <div class="flex items-center gap-1.5 shrink-0">
             <span class="w-2.5 h-2.5 rounded-full bg-[#ff4d2e]"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
             <span class="w-2.5 h-2.5 rounded-full bg-[#c8ff00]"></span>
           </div>
-          <span id="demoUrlBar" class="font-mono-label text-[#c8ff00]">locallift-psi.vercel.app/demos/dental/</span>
-          <span class="text-white font-bold">Live</span>
+          <span id="demoUrlBar" class="font-mono-label text-[#c8ff00] truncate whitespace-nowrap min-w-0 text-center">locallift-psi.vercel.app/demos/dental/</span>
+          <span class="text-white font-bold shrink-0">Live</span>
         </div>
-        <a id="demoImgLink" href="/demos/dental/">
-          <img id="demoImg" src="assets/dental.jpg" alt="Industry Demo Preview" loading="lazy" decoding="async" class="w-full h-auto max-w-full object-cover hover:scale-[1.01] transition duration-300" />
+        <a id="demoImgLink" href="/demos/dental/" class="block relative aspect-video bg-zinc-900 overflow-hidden">
+          <div id="demoSkeleton" class="shimmer-box absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs text-zinc-400 pointer-events-none transition-opacity duration-300">
+            <span class="w-6 h-6 rounded-full border-2 border-[#c8ff00] border-t-transparent animate-spin"></span>
+            <span class="font-mono-label text-[10px] uppercase tracking-widest text-[#c8ff00]">Loading Preview...</span>
+          </div>
+          <img id="demoImg" src="assets/dental.jpg" alt="Industry Demo Preview" loading="lazy" decoding="async" class="relative z-10 w-full h-full object-cover hover:scale-[1.01] transition-opacity duration-300 opacity-0" />
         </a>
       </div>
       <div class="lg:col-span-5 space-y-4">
@@ -611,7 +624,11 @@
         });
         btn.className = "demo-tab px-4 py-1.5 rounded-full text-xs font-bold bg-[#c8ff00] text-zinc-950 transition";
         const d = DEMOS[btn.getAttribute("data-demo")];
-        document.getElementById("demoImg").src = d.img;
+        const imgEl = document.getElementById("demoImg");
+        const skelEl = document.getElementById("demoSkeleton");
+        if (skelEl) skelEl.classList.remove("opacity-0");
+        imgEl.classList.add("opacity-0");
+        imgEl.src = d.img;
         document.getElementById("demoLink").href = d.url;
         document.getElementById("demoImgLink").href = d.url;
         document.getElementById("demoUrlBar").textContent = d.urlText;
@@ -621,6 +638,24 @@
         document.getElementById("demoBullets").innerHTML = d.bullets.map((x) => `<li>${x}</li>`).join("");
       });
     });
+
+    (function wireDemoLoader() {
+      const imgEl = document.getElementById("demoImg");
+      const skelEl = document.getElementById("demoSkeleton");
+      if (!imgEl || !skelEl) return;
+      function reveal() {
+        imgEl.classList.remove("opacity-0");
+        skelEl.classList.add("opacity-0");
+      }
+      imgEl.addEventListener("load", reveal);
+      imgEl.addEventListener("error", () => {
+        imgEl.classList.add("opacity-0");
+        skelEl.classList.remove("opacity-0");
+        const label = skelEl.querySelector("span:last-child");
+        if (label) label.textContent = "Preview Ready — Tap to Open ↗";
+      });
+      if (imgEl.complete && imgEl.naturalWidth > 0) reveal();
+    })();
 
     document.querySelectorAll(".plan-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
