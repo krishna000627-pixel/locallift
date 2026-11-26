@@ -143,6 +143,10 @@
           <span class="flex items-center gap-2.5"><span>📋</span><span>Leads CRM</span></span>
           <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">25+ Markets</span>
         </button>
+        <button data-tab="agencies" class="side-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 border border-transparent transition">
+          <span class="flex items-center gap-2.5"><span>🤝</span><span>White-Label Agencies</span></span>
+          <span id="agenciesBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">10</span>
+        </button>
         <button data-tab="requests" class="side-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/5 border border-transparent transition">
           <span class="flex items-center gap-2.5"><span>📥</span><span>Website Asks</span></span>
           <span id="requestsBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">0</span>
@@ -252,6 +256,70 @@
         <span id="pageIndicator" class="text-xs font-semibold text-slate-300">Page 1 of 1</span>
         <button id="nextPageBtn" class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 disabled:opacity-35">Next →</button>
       </div>
+    </section>
+
+    <!-- PAGE 1B: WHITE-LABEL AGENCIES (HIGH-NEED NON-WEB) -->
+    <section id="view-agencies" class="hidden fade-in space-y-4">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="card-surface rounded-2xl p-4">
+          <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">High-Need Agencies</p>
+          <p id="agKpiTotal" class="text-2xl sm:text-3xl font-black text-white mt-1">10</p>
+          <p class="text-[11px] text-emerald-400 font-semibold mt-0.5">Non-Web Studios (MP)</p>
+        </div>
+        <div class="card-surface rounded-2xl p-4">
+          <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Pending Pitch</p>
+          <p id="agKpiPending" class="text-2xl sm:text-3xl font-black text-amber-400 mt-1">10</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Ready for 1-click WA</p>
+        </div>
+        <div class="card-surface rounded-2xl p-4">
+          <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Pitched</p>
+          <p id="agKpiPitched" class="text-2xl sm:text-3xl font-black text-sky-400 mt-1">0</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Synced to Cloud DB</p>
+        </div>
+        <div class="card-surface rounded-2xl p-4">
+          <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Replied / Booked</p>
+          <p id="agKpiBooked" class="text-2xl sm:text-3xl font-black text-emerald-400 mt-1">0</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Recurring partners</p>
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold text-white">Auto-Fill Agency White-Label Pitch</h2>
+            <p class="text-xs text-slate-400">Uses <code class="text-emerald-300">{agency}</code>, <code class="text-emerald-300">{city}</code>, and <code class="text-emerald-300">{focus}</code> automatically when you tap Send WhatsApp.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="inline-flex rounded-lg bg-slate-950 p-0.5 border border-white/10">
+              <button id="agLangEn" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500 text-slate-950 transition">English</button>
+              <button id="agLangHi" type="button" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition">Hindi</button>
+            </div>
+            <button id="agResetTpl" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10">Reset Text</button>
+          </div>
+        </div>
+        <textarea id="agPitchTextarea" rows="3" class="w-full p-3 text-xs sm:text-sm bg-slate-950/90 text-slate-100 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 leading-relaxed"></textarea>
+      </div>
+
+      <div class="glass rounded-2xl p-4 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+        <input id="agSearchInput" type="text" placeholder="Search agency, niche, or fit reason..." class="flex-1 px-3.5 py-2 text-xs sm:text-sm bg-slate-900/90 text-white placeholder-slate-500 border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="agCityFilter" class="px-3 py-2 text-xs sm:text-sm bg-slate-900/90 text-white border border-white/10 rounded-xl focus:outline-none">
+            <option value="ALL">All Cities</option>
+            <option value="Indore">Indore</option>
+            <option value="Bhopal">Bhopal</option>
+          </select>
+          <select id="agStatusFilter" class="px-3 py-2 text-xs sm:text-sm bg-slate-900/90 text-white border border-white/10 rounded-xl focus:outline-none">
+            <option value="ALL">All Statuses</option>
+            <option value="New">New</option>
+            <option value="Pitched">Pitched</option>
+            <option value="Replied">Replied</option>
+            <option value="Booked">Booked</option>
+          </select>
+          <button id="agExportBtn" type="button" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">Export CSV</button>
+        </div>
+      </div>
+
+      <div id="agenciesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
     </section>
 
     <!-- PAGE 2: REAL EXAMPLES -->
@@ -780,7 +848,9 @@ https://locallift-psi.vercel.app/#demos</div>
       { category: "Other · Coaching Institutes & Tuitions", lines: ["Hi! Parents & students searching coaching near them trust institutes with a clean website showing results, faculty & batch timings.", "I build fast mobile-first institute sites with online counseling inquiries (from ₹4,999): " + PORTFOLIO_URL, "Reply DEMO and I'll send a FREE sample preview in 24 hours!"] },
       { category: "Other · Real Estate, Interior & Boutiques", lines: ["Hi! Sending buyers an Instagram link loses trust compared to your own fast portfolio website with project galleries & direct cloud lead capture.", "Custom sites + Local Google SEO in 3–5 days (₹4,999–₹14,999). Check live demos & info: " + PORTFOLIO_URL, "Want me to build a FREE 24-hour preview for your business?"] },
       { category: "Follow-Up · Day 3 Gentle Nudge", lines: ["Hi! Just bubbling this up—even 3–4 extra Google bookings a month cover the entire website cost.", "Check all plans (₹4,999–₹14,999) & live demos here: " + PORTFOLIO_URL, "Should I send your free 24-hour preview link?"] },
-      { category: "Objection · 'Already on Justdial / Instagram'", lines: ["Justdial sends the same lead to 5 competitors, and Instagram doesn't rank on Google Search when locals search near them.", "A ₹4,999 website gives you exclusive direct leads directly from Google. See demos: " + PORTFOLIO_URL, "Let me send a free 24-hour preview so you can compare side-by-side!"] }
+      { category: "Objection · 'Already on Justdial / Instagram'", lines: ["Justdial sends the same lead to 5 competitors, and Instagram doesn't rank on Google Search when locals search near them.", "A ₹4,999 website gives you exclusive direct leads directly from Google. See demos: " + PORTFOLIO_URL, "Let me send a free 24-hour preview so you can compare side-by-side!"] },
+      { category: "B2B · White-Label Agency Partner (English)", lines: ["Hi! Saw your creative/ad agency work—if your clients ever need fast landing pages or websites, I do 48-hour white-label builds (₹4k–₹7k) so you keep the full client margin.", "Live niche demos (dental, hotel, cafe, lab, salon, gym): " + PORTFOLIO_URL, "Open to keeping me as your behind-the-scenes backup web dev?"] },
+      { category: "B2B · White-Label Agency Partner (Hindi)", lines: ["नमस्ते! आपका क्रिएटिव और ऐड्स का काम देखा—अगर आपके किसी क्लाइंट को तेज़ वेबसाइट या लैंडिंग पेज चाहिए हो, तो मैं 48 घंटे में व्हाइट-लेबल बिल्ड (₹4k–₹7k) करके दे सकता हूँ ताकि पूरा मार्जिन आपका रहे।", "लाइव डेमो देखें: " + PORTFOLIO_URL, "क्या हम बैकअप वेब पार्टनर के तौर पर जुड़ सकते हैं?"] }
     ];
 
     const PERSPECTIVE_AUDIT = [
@@ -1159,6 +1229,7 @@ https://locallift-psi.vercel.app/#demos</div>
     // Sidebar Drawer & Multi-Page Navigation
     const PAGE_LABELS = {
       leads: "Leads CRM",
+      agencies: "White-Label Agencies",
       requests: "Website Asks",
       examples: "Real Examples",
       pitches: "3-Line Pitches",
@@ -1197,7 +1268,7 @@ https://locallift-psi.vercel.app/#demos</div>
           ? "mob-btn mob-active flex flex-col items-center gap-0.5 text-[10px] font-bold"
           : "mob-btn mob-idle flex flex-col items-center gap-0.5 text-[10px] font-semibold";
       });
-      ["leads", "requests", "examples", "pitches", "audit", "logs", "brand", "sop"].forEach(v => {
+      ["leads", "agencies", "requests", "examples", "pitches", "audit", "logs", "brand", "sop"].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle("hidden", v !== target);
       });
       closeSidebar();
@@ -1648,6 +1719,7 @@ https://locallift-psi.vercel.app/#demos</div>
             }
             updateKPIs();
             renderLeads();
+            if (typeof renderAgencies === "function") renderAgencies();
             renderActivityLog();
             renderSOP();
           }
@@ -1750,6 +1822,199 @@ https://locallift-psi.vercel.app/#demos</div>
 
     setInterval(() => { if (crmToken) syncFromCloud(true); }, 30000);
 
+
+    // === HIGH-NEED WHITE-LABEL AGENCIES MODULE (USES SHARED CLOUD statuses & activityLog) ===
+    const AGENCY_LEADS = [
+      { id: "ag_hn_1", name: "OCVISION", city: "Indore", focus: "Photography, Videography & Reels", why: "Zero web dev — outsourced their own site", phone: "918109941748", url: "https://ocvision.in/" },
+      { id: "ag_hn_2", name: "KritArt Studio", city: "Indore", focus: "Branding, Print & Video", why: "Core is print/branding, no web team listed", phone: "919993798740", url: "https://kritartstudio.in/" },
+      { id: "ag_hn_3", name: "MarketingBeast360", city: "Indore", focus: "Meta Ads (FB & IG)", why: "Ad buyers need fast landing pages for ROAS", phone: "918770724383", url: "https://marketingbeast360.com/services/meta-ads-indore/" },
+      { id: "ag_hn_4", name: "7StartUp (Reels Team)", city: "Indore", focus: "Reels & Video Editing", why: "₹4,999/mo reel clients often lack websites", phone: "918508285080", url: "https://7startup.in/video-editing-services-in-indore" },
+      { id: "ag_hn_5", name: "Neha SEO Solutions", city: "Indore", focus: "Local SEO & Social Media", why: "Small local SEO shop; clients need fast sites", phone: "919340526843", url: "https://nehaseosolutions.com/social-media-marketing-agency-in-indore/" },
+      { id: "ag_hn_6", name: "Digitalads", city: "Indore", focus: "Reels & Meta Instant Forms", why: "Runs ads for clients who have no website", phone: "918103202086", url: "https://thedigitalads.in/" },
+      { id: "ag_hn_7", name: "Marketing Chaska", city: "Bhopal", focus: "Social Media, UGC & Meta Ads", why: "Lean social/UGC team needing fast funnels", phone: "918770942367", url: "https://www.marketingchaska.com/locations/bhopal" },
+      { id: "ag_hn_8", name: "Netkri Media", city: "Bhopal", focus: "Digital Marketing & Lead Gen", why: "Small Bhopal lead-gen boutique", phone: "917440768842", url: "https://netkri.in/contact.html" },
+      { id: "ag_hn_9", name: "Growth Stack", city: "Bhopal", focus: "SEO, Google & Meta Ads", why: "Pure performance/SEO shop", phone: "916205126106", url: "https://growthstack.online/digital-marketing-agency-in-bhopal" },
+      { id: "ag_hn_10", name: "Gahraaiyan Digital", city: "Bhopal", focus: "Digital Marketing", why: "Small boutique agency in Bhopal", phone: "919243283027", url: "https://gahraaiyandigital.com/contact" }
+    ];
+
+    const AG_DEFAULT_EN = "Hi {agency} team, saw your {focus} work in {city}! Since you focus on creative/ads rather than web coding, if any of your clients ever need a fast landing page or website, I do 48-hour white-label builds (₹4k–₹7k) so you keep the full margin.\n\nSample demos: https://locallift-psi.vercel.app/#demos\nOpen to keeping me as your backup web dev?";
+    const AG_DEFAULT_HI = "नमस्ते {agency} टीम, {city} में आपका {focus} काम देखा! चूंकि आपका फोकस क्रिएटिव/ऐड्स पर है, अगर आपके किसी क्लाइंट को तेज़ लैंडिंग पेज या वेबसाइट चाहिए हो, तो मैं 48 घंटे में व्हाइट-लेबल वेबसाइट (₹4k–₹7k) बना कर दे सकता हूँ ताकि पूरा मार्जिन आपका रहे।\n\nडेमो देखें: https://locallift-psi.vercel.app/#demos\nक्या हम बैकअप वेब पार्टनर के तौर पर जुड़ सकते हैं?";
+
+    let agLang = "en";
+    let agTplEn = AG_DEFAULT_EN;
+    let agTplHi = AG_DEFAULT_HI;
+    try {
+      agLang = localStorage.getItem("ll_ag_lang") || "en";
+      agTplEn = localStorage.getItem("ll_ag_tpl_en") || AG_DEFAULT_EN;
+      agTplHi = localStorage.getItem("ll_ag_tpl_hi") || AG_DEFAULT_HI;
+    } catch (e) {}
+
+    function buildAgencyPitch(ag) {
+      const tpl = agLang === "hi" ? agTplHi : agTplEn;
+      return tpl.replace(/\{agency\}/g, ag.name).replace(/\{city\}/g, ag.city).replace(/\{focus\}/g, ag.focus);
+    }
+
+    function renderAgencyEditor() {
+      const enBtn = document.getElementById("agLangEn");
+      const hiBtn = document.getElementById("agLangHi");
+      const ta = document.getElementById("agPitchTextarea");
+      if (!enBtn || !hiBtn || !ta) return;
+      if (agLang === "en") {
+        enBtn.className = "px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500 text-slate-950 transition";
+        hiBtn.className = "px-2.5 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition";
+        ta.value = agTplEn;
+      } else {
+        hiBtn.className = "px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500 text-slate-950 transition";
+        enBtn.className = "px-2.5 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white transition";
+        ta.value = agTplHi;
+      }
+    }
+
+    function renderAgencies() {
+      const grid = document.getElementById("agenciesGrid");
+      if (!grid) return;
+      const total = AGENCY_LEADS.length;
+      const pending = AGENCY_LEADS.filter(a => (statuses[a.id] || "New") === "New").length;
+      const pitched = AGENCY_LEADS.filter(a => statuses[a.id] === "Pitched").length;
+      const booked = AGENCY_LEADS.filter(a => statuses[a.id] === "Replied" || statuses[a.id] === "Booked").length;
+
+      document.getElementById("agKpiTotal").textContent = total;
+      document.getElementById("agKpiPending").textContent = pending;
+      document.getElementById("agKpiPitched").textContent = pitched;
+      document.getElementById("agKpiBooked").textContent = booked;
+      const badge = document.getElementById("agenciesBadge");
+      if (badge) badge.textContent = pending;
+
+      const q = (document.getElementById("agSearchInput")?.value || "").trim().toLowerCase();
+      const city = document.getElementById("agCityFilter")?.value || "ALL";
+      const stFilter = document.getElementById("agStatusFilter")?.value || "ALL";
+
+      const list = AGENCY_LEADS.filter(a => {
+        const st = statuses[a.id] || "New";
+        const okCity = city === "ALL" || a.city === city;
+        const okSt = stFilter === "ALL" || st === stFilter;
+        const okQ = !q || a.name.toLowerCase().includes(q) || a.focus.toLowerCase().includes(q) || a.why.toLowerCase().includes(q) || a.city.toLowerCase().includes(q);
+        return okCity && okSt && okQ;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="col-span-full glass rounded-2xl p-8 text-center text-xs text-slate-400">No agencies match your filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(a => {
+        const st = statuses[a.id] || "New";
+        const pitch = buildAgencyPitch(a);
+        const waUrl = `https://wa.me/${a.phone}?text=${encodeURIComponent(pitch)}`;
+        return `
+          <div class="card-surface rounded-2xl p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-white leading-snug">${a.name}</h3>
+                  <p class="text-xs text-slate-400 mt-0.5">${a.city} · ${a.focus}</p>
+                </div>
+                <select data-ag-status="${a.id}" class="ag-status-sel px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-900 text-white border border-white/15">
+                  <option value="New" ${st === "New" ? "selected" : ""}>New</option>
+                  <option value="Pitched" ${st === "Pitched" ? "selected" : ""}>Pitched</option>
+                  <option value="Replied" ${st === "Replied" ? "selected" : ""}>Replied</option>
+                  <option value="Booked" ${st === "Booked" ? "selected" : ""}>Booked</option>
+                </select>
+              </div>
+              <div class="text-[11px] text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-2.5 py-1.5">Fit: ${a.why}</div>
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span class="font-mono text-emerald-400 font-semibold">+${a.phone.slice(0,2)} ${a.phone.slice(2,7)} ${a.phone.slice(7)}</span>
+                <a href="${a.url}" target="_blank" rel="noopener" class="text-sky-400 hover:underline font-semibold">Website ↗</a>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 pt-2 border-t border-white/10">
+              <button type="button" data-ag-copy="${a.id}" class="ag-copy-btn px-3 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10">Copy</button>
+              <a href="${waUrl}" target="_blank" rel="noopener" data-ag-wa="${a.id}" class="ag-wa-btn flex-1 text-center py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">Send WhatsApp ↗</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("agLangEn")?.addEventListener("click", () => {
+      agLang = "en";
+      try { localStorage.setItem("ll_ag_lang", agLang); } catch (e) {}
+      renderAgencyEditor();
+      renderAgencies();
+    });
+    document.getElementById("agLangHi")?.addEventListener("click", () => {
+      agLang = "hi";
+      try { localStorage.setItem("ll_ag_lang", agLang); } catch (e) {}
+      renderAgencyEditor();
+      renderAgencies();
+    });
+    document.getElementById("agPitchTextarea")?.addEventListener("input", (e) => {
+      if (agLang === "en") {
+        agTplEn = e.target.value;
+        try { localStorage.setItem("ll_ag_tpl_en", agTplEn); } catch (ex) {}
+      } else {
+        agTplHi = e.target.value;
+        try { localStorage.setItem("ll_ag_tpl_hi", agTplHi); } catch (ex) {}
+      }
+      renderAgencies();
+    });
+    document.getElementById("agResetTpl")?.addEventListener("click", () => {
+      if (agLang === "en") {
+        agTplEn = AG_DEFAULT_EN;
+        try { localStorage.setItem("ll_ag_tpl_en", agTplEn); } catch (e) {}
+      } else {
+        agTplHi = AG_DEFAULT_HI;
+        try { localStorage.setItem("ll_ag_tpl_hi", agTplHi); } catch (e) {}
+      }
+      renderAgencyEditor();
+      renderAgencies();
+      showToast("Agency template reset");
+    });
+    ["agSearchInput", "agCityFilter", "agStatusFilter"].forEach(id => {
+      document.getElementById(id)?.addEventListener("input", renderAgencies);
+      document.getElementById(id)?.addEventListener("change", renderAgencies);
+    });
+    document.getElementById("agenciesGrid")?.addEventListener("click", (e) => {
+      const copyBtn = e.target.closest(".ag-copy-btn");
+      if (copyBtn) {
+        const ag = AGENCY_LEADS.find(x => x.id === copyBtn.dataset.agCopy);
+        if (ag) { copyText(buildAgencyPitch(ag)); logAction(ag.name, ag.city, "Copied Agency Pitch"); }
+      }
+      const waBtn = e.target.closest(".ag-wa-btn");
+      if (waBtn) {
+        const ag = AGENCY_LEADS.find(x => x.id === waBtn.dataset.agWa);
+        if (ag) {
+          if ((statuses[ag.id] || "New") === "New") { statuses[ag.id] = "Pitched"; saveStatuses(); renderAgencies(); }
+          logAction(ag.name, ag.city, "Agency WA Pitch Opened");
+        }
+      }
+    });
+    document.getElementById("agenciesGrid")?.addEventListener("change", (e) => {
+      const sel = e.target.closest(".ag-status-sel");
+      if (sel) {
+        const id = sel.dataset.agStatus;
+        const ag = AGENCY_LEADS.find(x => x.id === id);
+        statuses[id] = sel.value;
+        saveStatuses();
+        renderAgencies();
+        if (ag) logAction(ag.name, ag.city, `Agency → ${sel.value}`);
+        showToast("Agency status synced");
+      }
+    });
+    document.getElementById("agExportBtn")?.addEventListener("click", () => {
+      const esc = v => `"${String(v || "").replace(/"/g, '""')}"`;
+      const header = "Name,City,Focus,Fit,Phone,Website,Status";
+      const rows = AGENCY_LEADS.map(a => [esc(a.name), esc(a.city), esc(a.focus), esc(a.why), esc(a.phone), esc(a.url), esc(statuses[a.id] || "New")].join(","));
+      const blob = new Blob([header + "\n" + rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "locallift_high_need_agencies.csv";
+      link.click();
+      showToast("Exported High-Need Agencies CSV");
+    });
+
+    renderAgencyEditor();
+    renderAgencies();
   </script>
 </body>
 </html>
