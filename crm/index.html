@@ -12,7 +12,10 @@
   <style>
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: #070b14;
+      background-color: #060911;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.08), transparent 40%),
+        radial-gradient(circle at 90% 10%, rgba(34, 211, 238, 0.06), transparent 35%);
       color: #f1f5f9;
       -webkit-tap-highlight-color: transparent;
     }
@@ -45,7 +48,7 @@
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-20 md:pb-8">
+<body class="min-h-screen flex flex-col pb-20 md:pb-8 lg:pl-72">
   <!-- Team Passcode Login Gate -->
   <div id="crmLoginOverlay" class="fixed inset-0 z-[100] bg-slate-950/98 backdrop-blur-xl flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-slate-900 border border-white/15 rounded-3xl p-6 sm:p-7 space-y-5 shadow-2xl">
@@ -104,7 +107,7 @@
         <span id="dbStatusPill" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-white/10">Syncing...</span>
         <button id="syncNowBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition" title="Sync Team Data">↻ Sync</button>
         <button id="lockCrmBtn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/25 transition" title="Lock CRM">Lock</button>
-        <button id="quickMenuBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition">
+        <button id="quickMenuBtn" type="button" class="hidden sm:inline-flex lg:hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition">
           <span>Menu</span>
         </button>
       </div>
@@ -113,7 +116,7 @@
 
   <!-- Slide-Out LL Sidebar Menu -->
   <div id="sidebarBackdrop" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm transition-opacity"></div>
-  <aside id="appSidebar" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[85vw] bg-slate-950/95 backdrop-blur-xl border-r border-white/10 flex flex-col justify-between p-5 transform -translate-x-full transition-transform duration-200 ease-out shadow-2xl" aria-label="Studio Sidebar Navigation">
+  <aside id="appSidebar" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[85vw] bg-[#060911]/95 backdrop-blur-xl border-r border-white/10 flex flex-col justify-between p-5 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out shadow-2xl" aria-label="Studio Sidebar Navigation">
     <div class="space-y-5 overflow-y-auto">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
@@ -134,7 +137,7 @@
             <p class="text-[10px] text-slate-400">Growth &amp; Brand OS</p>
           </div>
         </div>
-        <button id="closeSidebarBtn" type="button" aria-label="Close Menu" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center text-lg">&times;</button>
+        <button id="closeSidebarBtn" type="button" aria-label="Close Menu" class="lg:hidden w-8 h-8 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 flex items-center justify-center text-lg">&times;</button>
       </div>
 
       <nav class="space-y-1.5">
@@ -334,8 +337,8 @@
     <!-- PAGE 3: 3-LINE PITCHES -->
     <section id="view-pitches" class="hidden fade-in space-y-4">
       <div class="glass rounded-2xl p-5 space-y-1.5">
-        <h2 class="text-base sm:text-lg font-extrabold text-white">3-Line WhatsApp Pitches (Core + Other Niches)</h2>
-        <p class="text-xs sm:text-sm text-slate-300">Strictly 3 crisp lines per script—optimized for mobile reading, zero clutter, and direct links to <code class="text-emerald-300">locallift-psi.vercel.app/#demos</code>.</p>
+        <h2 class="text-base sm:text-lg font-extrabold text-white">3-Line White-Label Agency Pitches</h2>
+        <p class="text-xs sm:text-sm text-slate-300">Agency-only 3-line scripts (English, Hindi, Follow-Up &amp; Overflow Backup) linking directly to <code class="text-emerald-300">locallift-psi.vercel.app/#demos</code>.</p>
       </div>
       <div id="pitchesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
@@ -613,8 +616,8 @@ https://locallift-psi.vercel.app/#demos</div>
     <button data-tab="requests" class="mob-btn mob-idle flex flex-col items-center gap-0.5 text-[10px] font-semibold">
       <span class="text-base">📥</span><span>Asks</span>
     </button>
-    <button data-tab="pitches" class="mob-btn mob-idle flex flex-col items-center gap-0.5 text-[10px] font-semibold">
-      <span class="text-base">💬</span><span>3-Line</span>
+    <button data-tab="agencies" class="mob-btn mob-idle flex flex-col items-center gap-0.5 text-[10px] font-semibold">
+      <span class="text-base">🤝</span><span>Agencies</span>
     </button>
     <button data-tab="brand" class="mob-btn mob-idle flex flex-col items-center gap-0.5 text-[10px] font-semibold">
       <span class="text-base">🎨</span><span>Brand</span>
@@ -841,16 +844,10 @@ https://locallift-psi.vercel.app/#demos</div>
     ];
 
     const PITCH_CARDS = [
-      { category: "Core · No Website (Hot)", lines: ["Hi {business} ({city})! Saw your great Google reviews, but you don't have a website yet—so local searches slip to directories.", "I build fast {niche} sites with a built-in cloud booking DB in 3–5 days (from ₹4,999). Check demos & info: " + PORTFOLIO_URL, "Want a FREE custom sample preview for {business} within 24 hours?"] },
-      { category: "Core · Instagram / Linktree / Grexa (Warm)", lines: ["Hi {business} ({city})! Your current link is good, but owning a fast custom domain + Google SEO brings direct online bookings without middlemen.", "See our live {niche} demo & plans (₹4,999–₹14,999): " + PORTFOLIO_URL, "Reply DEMO if you'd like a free 24-hour preview for {business}!"] },
-      { category: "Other · Salons, Spas & Bridal Studios", lines: ["Hi! Saw your salon's great Google reviews—clients search 'best salon near me' before booking bridal or grooming packages.", "I build fast salon websites with service menus & online slot booking in 3–5 days (from ₹4,999): " + PORTFOLIO_URL, "Shall I send a FREE 24-hour sample preview for your salon?"] },
-      { category: "Other · Gyms, Yoga & Fitness Studios", lines: ["Hi! Noticed your fitness studio on Google Maps—a fast site with transformation galleries & online trial-pass booking converts more walk-ins.", "Launch in 3–5 days starting at ₹4,999 with Local Google SEO. Full info & demos: " + PORTFOLIO_URL, "Want a FREE custom preview for your gym tomorrow?"] },
-      { category: "Other · Coaching Institutes & Tuitions", lines: ["Hi! Parents & students searching coaching near them trust institutes with a clean website showing results, faculty & batch timings.", "I build fast mobile-first institute sites with online counseling inquiries (from ₹4,999): " + PORTFOLIO_URL, "Reply DEMO and I'll send a FREE sample preview in 24 hours!"] },
-      { category: "Other · Real Estate, Interior & Boutiques", lines: ["Hi! Sending buyers an Instagram link loses trust compared to your own fast portfolio website with project galleries & direct cloud lead capture.", "Custom sites + Local Google SEO in 3–5 days (₹4,999–₹14,999). Check live demos & info: " + PORTFOLIO_URL, "Want me to build a FREE 24-hour preview for your business?"] },
-      { category: "Follow-Up · Day 3 Gentle Nudge", lines: ["Hi! Just bubbling this up—even 3–4 extra Google bookings a month cover the entire website cost.", "Check all plans (₹4,999–₹14,999) & live demos here: " + PORTFOLIO_URL, "Should I send your free 24-hour preview link?"] },
-      { category: "Objection · 'Already on Justdial / Instagram'", lines: ["Justdial sends the same lead to 5 competitors, and Instagram doesn't rank on Google Search when locals search near them.", "A ₹4,999 website gives you exclusive direct leads directly from Google. See demos: " + PORTFOLIO_URL, "Let me send a free 24-hour preview so you can compare side-by-side!"] },
-      { category: "B2B · White-Label Agency Partner (English)", lines: ["Hi! Saw your creative/ad agency work—if your clients ever need fast landing pages or websites, I do 48-hour white-label builds (₹4k–₹7k) so you keep the full client margin.", "Live niche demos (dental, hotel, cafe, lab, salon, gym): " + PORTFOLIO_URL, "Open to keeping me as your behind-the-scenes backup web dev?"] },
-      { category: "B2B · White-Label Agency Partner (Hindi)", lines: ["नमस्ते! आपका क्रिएटिव और ऐड्स का काम देखा—अगर आपके किसी क्लाइंट को तेज़ वेबसाइट या लैंडिंग पेज चाहिए हो, तो मैं 48 घंटे में व्हाइट-लेबल बिल्ड (₹4k–₹7k) करके दे सकता हूँ ताकि पूरा मार्जिन आपका रहे।", "लाइव डेमो देखें: " + PORTFOLIO_URL, "क्या हम बैकअप वेब पार्टनर के तौर पर जुड़ सकते हैं?"] }
+      { category: "Agency · Cold Pitch (English)", lines: ["Hi! Saw your creative/ad agency work—if your clients ever need fast landing pages or websites, I do 48-hour white-label builds (₹4k–₹7k) so you keep the full client margin.", "Live niche demos (dental, hotel, cafe, lab, salon, gym): " + PORTFOLIO_URL, "Open to keeping me as your behind-the-scenes backup web dev?"] },
+      { category: "Agency · Cold Pitch (Hindi)", lines: ["नमस्ते! आपका क्रिएटिव और ऐड्स का काम देखा—अगर आपके किसी क्लाइंट को तेज़ वेबसाइट या लैंडिंग पेज चाहिए हो, तो मैं 48 घंटे में व्हाइट-लेबल बिल्ड (₹4k–₹7k) करके दे सकता हूँ ताकि पूरा मार्जिन आपका रहे।", "लाइव डेमो देखें: " + PORTFOLIO_URL, "क्या हम बैकअप वेब पार्टनर के तौर पर जुड़ सकते हैं?"] },
+      { category: "Agency · Day 3 Follow-Up", lines: ["Hey! Just bubbling this up—whenever your ad or reels clients ask for a fast website, I can ship a white-label build in 48 hours under your agency name.", "Check our 6 live niche demos here: " + PORTFOLIO_URL, "Should I keep your agency on our priority partner list?"] },
+      { category: "Agency · 'We Already Have a Dev' Reply", lines: ["Totally get it! Most agencies keep us as an overflow backup for urgent 48-hour landing pages when their main dev is booked out.", "Demos & speed benchmark (98+ PageSpeed): " + PORTFOLIO_URL, "Happy to do 1 zero-risk trial build whenever you hit a crunch."] }
     ];
 
     const PERSPECTIVE_AUDIT = [
