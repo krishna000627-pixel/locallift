@@ -3,60 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="version" content="15.0" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z' fill='%23f8fafc'/%3E%3Cpath d='M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z' fill='%2310b981'/%3E%3C/svg%3E" />
+  <meta name="version" content="16.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070709'/%3E%3Cpath d='M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z' fill='%23faf8f5'/%3E%3Cpath d='M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z' fill='%23c8ff00'/%3E%3C/svg%3E" />
   <title>Deployment &amp; Version Status | LocalLift Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background-color: #09090b;
-      background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12), transparent 50%);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      background-color: #070709;
+      color: #faf8f5;
     }
+    .font-mono-label { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
   </style>
 </head>
-<body class="text-slate-100 antialiased min-h-screen flex flex-col">
-  <nav class="sticky top-0 z-30 bg-[#09090b]/85 backdrop-blur-xl border-b border-white/10">
+<body class="antialiased min-h-screen flex flex-col selection:bg-[#c8ff00] selection:text-zinc-950">
+  <header class="sticky top-0 z-30 bg-[#070709]/85 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-2.5 font-extrabold text-white text-sm sm:text-base">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-8 h-8 rounded-lg shrink-0"><defs><linearGradient id="verLogo" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#10b981"/><stop offset="55%" stop-color="#34d399"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1220"/><path d="M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z" fill="#f8fafc"/><path d="M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z" fill="url(#verLogo)"/></svg>
-        <span>&larr; LocalLift <span class="text-[#c8ff00]">Studio</span></span>
+      <a href="/" class="flex items-center gap-2.5 font-bold text-white text-sm sm:text-base tracking-tight">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-8 h-8 rounded-lg shrink-0 ring-1 ring-white/15">
+          <rect width="64" height="64" rx="16" fill="#101116"/>
+          <path d="M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z" fill="#faf8f5"/>
+          <path d="M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z" fill="#c8ff00"/>
+        </svg>
+        <span>&larr; LocalLift<span class="text-[#c8ff00]">.</span></span>
       </a>
-      <a href="/crm" class="px-4 py-2 rounded-xl bg-[#c8ff00] hover:bg-[#d9ff4d] text-slate-950 text-xs font-extrabold transition">Open CRM</a>
+      <a href="/crm" class="px-4 py-2 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 text-xs font-bold transition">Open CRM</a>
     </div>
-  </nav>
+  </header>
 
   <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-12 space-y-6">
-    <div class="bg-slate-900/70 backdrop-blur rounded-2xl border border-emerald-500/30 p-6 sm:p-8 space-y-5 shadow-2xl">
+    <div class="bg-[#101116] rounded-3xl border border-[#c8ff00]/30 p-6 sm:p-8 space-y-6 shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="space-y-1">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c8ff00]/15 text-[#c8ff00] text-xs font-bold border border-emerald-500/30">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <div class="space-y-1.5">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c8ff00]/15 text-[#c8ff00] font-mono-label text-xs font-bold border border-[#c8ff00]/30">
+            <span class="w-2 h-2 rounded-full bg-[#c8ff00] animate-pulse"></span>
             Deployment Live
           </span>
-          <h1 class="text-2xl sm:text-3xl font-black text-white pt-1">LocalLift Studio — v15.0</h1>
-          <p class="text-xs text-slate-400">Build Date: 2026-11-26 · Acid-Lime &amp; Charcoal Editorial UI + White-Label Agency CRM + Margin Audit</p>
+          <h1 class="text-2xl sm:text-3xl font-bold text-white pt-1 tracking-tight">LocalLift Studio — v16.0</h1>
+          <p class="text-xs text-zinc-400">Build Date: 2026-12-02 · Precision Editorial Redesign + Telemetry Hero + Dual-Mode ROI + Aligned Audit &amp; Legal Pages</p>
         </div>
-        <button id="recheckBtn" type="button" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-bold text-slate-200 border border-white/10 transition">
+        <button id="recheckBtn" type="button" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 text-xs font-bold text-zinc-200 border border-white/15 transition">
           ↻ Re-check Routes
         </button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-        <div class="bg-[#09090b] border border-white/10 rounded-xl p-3.5">
-          <div class="text-slate-400">Host</div>
-          <div id="hostDisplay" class="font-mono font-bold text-white mt-0.5">—</div>
+        <div class="bg-[#070709] border border-white/10 rounded-xl p-4">
+          <div class="font-mono-label text-zinc-400 uppercase text-[10px]">Host</div>
+          <div id="hostDisplay" class="font-mono-label font-bold text-white mt-1">—</div>
         </div>
-        <div class="bg-[#09090b] border border-white/10 rounded-xl p-3.5">
-          <div class="text-slate-400">Checked At</div>
-          <div id="timeDisplay" class="font-mono font-bold text-[#c8ff00] mt-0.5">—</div>
+        <div class="bg-[#070709] border border-white/10 rounded-xl p-4">
+          <div class="font-mono-label text-zinc-400 uppercase text-[10px]">Checked At</div>
+          <div id="timeDisplay" class="font-mono-label font-bold text-[#c8ff00] mt-1">—</div>
         </div>
       </div>
 
-      <div class="space-y-2">
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Live Route Verification</div>
-        <div id="routeList" class="divide-y divide-white/10 bg-[#09090b] border border-white/10 rounded-xl px-4 text-xs"></div>
+      <div class="space-y-2.5">
+        <div class="font-mono-label text-[11px] font-bold uppercase tracking-wider text-zinc-400">Live Route Verification</div>
+        <div id="routeList" class="divide-y divide-white/10 bg-[#070709] border border-white/10 rounded-2xl px-4 text-xs"></div>
       </div>
     </div>
   </main>
@@ -77,13 +84,13 @@
       document.getElementById("timeDisplay").textContent = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "medium" });
 
       const box = document.getElementById("routeList");
-      box.innerHTML = ROUTES.map(r => `
-        <div class="py-3 flex items-center justify-between gap-3">
+      box.innerHTML = ROUTES.map((r) => `
+        <div class="py-3.5 flex items-center justify-between gap-3">
           <div>
             <span class="font-semibold text-white">${r.label}</span>
-            <span class="font-mono text-slate-500 ml-2">${r.path}</span>
+            <span class="font-mono-label text-zinc-500 ml-2">${r.path}</span>
           </div>
-          <span data-status="${r.path}" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">Checking...</span>
+          <span data-status="${r.path}" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-zinc-800 text-zinc-400">Checking...</span>
         </div>
       `).join("");
 
@@ -93,10 +100,10 @@
           const res = await fetch(r.path, { cache: "no-store" });
           if (res.ok) {
             badge.textContent = `OK (${res.status})`;
-            badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#c8ff00]/15 text-[#c8ff00] border border-emerald-500/30";
+            badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#c8ff00]/15 text-[#c8ff00] border border-[#c8ff00]/30";
           } else {
             badge.textContent = `HTTP ${res.status}`;
-            badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30";
+            badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#ff4d2e]/15 text-[#ff4d2e] border border-[#ff4d2e]/30";
           }
         } catch (e) {
           badge.textContent = "Offline / Local";
