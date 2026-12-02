@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="version" content="15.0" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z' fill='%23faf8f5'/%3E%3Cpath d='M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z' fill='%23c8ff00'/%3E%3C/svg%3E" />
+  <meta name="version" content="16.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070709'/%3E%3Cpath d='M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z' fill='%23faf8f5'/%3E%3Cpath d='M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z' fill='%23c8ff00'/%3E%3C/svg%3E" />
   <title>LocalLift Studio — Websites Built to Be Noticed. Built to Perform.</title>
-  <meta name="description" content="LocalLift Studio designs, builds, and optimises fast, mobile-first websites with Cloud Lead DB and Local Search SEO for businesses and agencies—launched in 3 to 5 days." />
+  <meta name="description" content="LocalLift Studio designs, builds, and optimises sub-second websites with Cloud Lead DB and Local Search SEO for businesses and agencies—launched in 3 to 5 days." />
   <meta property="og:title" content="LocalLift Studio — Websites Built to Be Noticed. Built to Perform." />
   <meta property="og:description" content="98+ PageSpeed, built-in Cloud Lead DB, Local SEO, and 48h white-label builds for agencies." />
   <meta property="og:type" content="website" />
@@ -24,38 +24,57 @@
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
+    :root {
+      --bg-obsidian: #070709;
+      --surface-card: #101116;
+      --surface-elevated: #16181f;
+      --accent-lime: #c8ff00;
+      --accent-coral: #ff4d2e;
+      --paper-cream: #f5f2eb;
+      --ink-dark: #0a0a0c;
+    }
     body {
       font-family: 'Space Grotesk', system-ui, sans-serif;
-      background-color: #09090b;
+      background-color: var(--bg-obsidian);
       color: #faf8f5;
     }
     .font-serif-display { font-family: 'Instrument Serif', Georgia, serif; }
-    .font-mono-label { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    section[id] { scroll-margin-top: 84px; }
+    .font-mono-label { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+    section[id], div[id="demos"] { scroll-margin-top: 84px; }
+
+    .studio-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee 24s linear infinite;
+      animation: marquee 26s linear infinite;
     }
     .marquee-track:hover { animation-play-state: paused; }
     @keyframes marquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    .brutal-card {
-      background: #121215;
-      border: 1px solid rgba(250, 248, 245, 0.12);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+
+    .studio-card {
+      background: linear-gradient(180deg, rgba(20, 21, 28, 0.92) 0%, rgba(13, 14, 18, 0.96) 100%);
+      border: 1px solid rgba(250, 248, 245, 0.10);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .brutal-card:hover {
-      border-color: #c8ff00;
+    .studio-card:hover {
+      border-color: rgba(200, 255, 0, 0.55);
+      box-shadow: 0 20px 50px -24px rgba(200, 255, 0, 0.16);
     }
-    details[open] summary svg { transform: rotate(45deg); }
+
     .shimmer-box {
-      background: linear-gradient(90deg, #121215 25%, #1e1e24 50%, #121215 75%);
+      background: linear-gradient(90deg, #101116 25%, #1c1e27 50%, #101116 75%);
       background-size: 200% 100%;
       animation: shimmer 1.4s infinite linear;
     }
@@ -63,490 +82,866 @@
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
     }
+
+    details summary::-webkit-details-marker { display: none; }
+    details[open] summary .faq-plus { transform: rotate(45deg); color: #c8ff00; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    input[type="range"].range-lime::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #c8ff00;
+      border: 2px solid #070709;
+      cursor: pointer;
+    }
+    input[type="range"].range-coral::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #ff4d2e;
+      border: 2px solid #070709;
+      cursor: pointer;
+    }
+
+    .demo-viewport-mobile {
+      max-width: 340px;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 1.5rem;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-[#c8ff00] selection:text-zinc-950">
 
-  <!-- Navbar -->
-  <nav class="sticky top-0 z-40 bg-[#09090b]/90 backdrop-blur-xl border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-2.5 font-bold text-white tracking-tight text-base">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-8 h-8 rounded-lg shrink-0"><rect width="64" height="64" rx="16" fill="#18181b"/><path d="M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z" fill="#faf8f5"/><path d="M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z" fill="#c8ff00"/></svg>
-        <span>LocalLift<span class="text-[#c8ff00]">.</span></span>
+  <!-- Sticky Architectural Navbar -->
+  <header class="sticky top-0 z-50 bg-[#070709]/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 font-bold text-white tracking-tight text-base shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-8 h-8 rounded-lg shrink-0 ring-1 ring-white/15">
+          <rect width="64" height="64" rx="16" fill="#101116"/>
+          <path d="M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z" fill="#faf8f5"/>
+          <path d="M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z" fill="#c8ff00"/>
+        </svg>
+        <span class="tracking-[-0.03em]">LocalLift<span class="text-[#c8ff00]">.</span></span>
+        <span class="hidden sm:inline-block font-mono-label text-[10px] uppercase tracking-widest px-2 py-0.5 rounded border border-white/10 text-zinc-400">Studio</span>
       </a>
-      <div class="hidden md:flex items-center gap-7 text-xs font-medium text-zinc-400">
-        <a href="#work" class="hover:text-white transition">Work</a>
-        <a href="#services" class="hover:text-white transition">Services</a>
+
+      <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-zinc-400">
+        <a href="#work" class="hover:text-white transition">Selected Work</a>
+        <a href="#services" class="hover:text-white transition">Capabilities</a>
         <a href="#process" class="hover:text-white transition">Process</a>
         <a href="#pricing" class="hover:text-white transition">Pricing</a>
-        <a href="/audit" class="hover:text-white transition">Audit</a>
-        <a href="#contact" class="px-4 py-2 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 font-bold transition">Start a project</a>
-      </div>
-      <div class="flex md:hidden items-center gap-3 text-xs font-semibold text-zinc-300">
-        <a href="#work" class="hover:text-white">Work</a>
-        <a href="#pricing" class="hover:text-white">Pricing</a>
-        <a href="#contact" class="px-3.5 py-1.5 rounded-full bg-[#c8ff00] text-zinc-950 font-bold">Start</a>
+        <a href="/audit" class="inline-flex items-center gap-1.5 hover:text-[#c8ff00] transition">
+          <span>Agency Audit</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-[#ff4d2e]"></span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <a href="/crm" class="hidden sm:inline-flex px-3.5 py-2 rounded-full border border-white/15 bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-medium transition">Team CRM</a>
+        <a href="#contact" class="px-4 sm:px-5 py-2 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 text-xs font-bold transition shadow-lg shadow-[#c8ff00]/15">Start a project</a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-white/15 bg-white/5 text-zinc-200 hover:text-white">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
-  </nav>
 
-  <!-- Hero -->
-  <section id="top" class="relative overflow-hidden border-b border-white/10">
-    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 80% 20%, rgba(200,255,0,0.12), transparent 45%), radial-gradient(circle at 15% 75%, rgba(255,77,46,0.10), transparent 45%);"></div>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-24 relative space-y-12">
-      <div class="max-w-4xl space-y-6">
-        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 font-mono-label text-[11px] uppercase tracking-widest text-[#c8ff00]">
-          <span class="w-2 h-2 rounded-full bg-[#ff4d2e] animate-pulse"></span>
-          Independent Web &amp; SEO Studio · India &amp; Global
+    <!-- Mobile Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#0b0c10] px-4 py-4 space-y-2 text-sm">
+      <a href="#work" class="block py-2 text-zinc-300 hover:text-white font-medium">Selected Work (6 Demos)</a>
+      <a href="#services" class="block py-2 text-zinc-300 hover:text-white font-medium">Capabilities &amp; Cloud DB</a>
+      <a href="#process" class="block py-2 text-zinc-300 hover:text-white font-medium">4-Step Process</a>
+      <a href="#pricing" class="block py-2 text-zinc-300 hover:text-white font-medium">One-Time Pricing</a>
+      <a href="/audit" class="block py-2 text-[#c8ff00] font-semibold">Agency Margin Audit &rarr;</a>
+      <a href="/crm" class="block py-2 text-zinc-400 hover:text-white">Team CRM Portal</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden studio-grid-bg border-b border-white/10">
+    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 78% 18%, rgba(200,255,0,0.14), transparent 42%), radial-gradient(circle at 12% 82%, rgba(255,77,46,0.12), transparent 44%);"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-14 sm:pt-20 sm:pb-20 relative space-y-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/[0.04] backdrop-blur font-mono-label text-[11px] uppercase tracking-widest text-[#c8ff00]">
+            <span class="w-2 h-2 rounded-full bg-[#ff4d2e] animate-pulse"></span>
+            Independent Web &amp; SEO Studio · India &amp; Global
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl xl:text-[68px] font-bold tracking-[-0.035em] text-[#faf8f5] leading-[1.01]">
+            Websites built to <span class="font-serif-display italic font-normal text-[#c8ff00] tracking-normal">stand out</span> and turn local search into <span class="font-serif-display italic font-normal underline decoration-[#ff4d2e] decoration-2 underline-offset-8">booked clients.</span>
+          </h1>
+
+          <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+            We engineer sub-second websites with built-in <strong class="text-white font-semibold">Cloud Lead DB</strong> and <strong class="text-white font-semibold">Local Search SEO</strong>—launched in 3 to 5 days for ambitious clinics, hospitality brands, and white-label agencies.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#contact" class="px-7 py-3.5 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 text-sm font-bold transition shadow-xl shadow-[#c8ff00]/20">
+              Get Free 24h Preview &rarr;
+            </a>
+            <a href="#work" class="px-7 py-3.5 rounded-full bg-white/[0.04] hover:bg-white/10 text-white text-sm font-semibold border border-white/20 transition">
+              Explore 6 Live Demos
+            </a>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-zinc-400 font-mono-label">
+            <span class="flex items-center gap-2"><span class="text-[#c8ff00]">✓</span> Zero monthly retainers</span>
+            <span class="flex items-center gap-2"><span class="text-[#c8ff00]">✓</span> 100% domain ownership</span>
+            <span class="flex items-center gap-2"><span class="text-[#c8ff00]">✓</span> 48h agency white-label</span>
+          </div>
         </div>
-        <h1 class="text-4xl sm:text-6xl lg:text-[68px] font-bold tracking-tight text-[#faf8f5] leading-[1.02]">
-          Websites built to <span class="font-serif-display italic font-normal text-[#c8ff00]">stand out</span> and actually bring customers.
-        </h1>
-        <p class="text-zinc-300 text-base sm:text-lg leading-relaxed max-w-2xl">
-          We design, build, and optimise sub-second websites with built-in Cloud Lead DB and Local Search SEO—launched in 3 to 5 days for ambitious local brands and agencies.
-        </p>
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <a href="#work" class="px-7 py-3.5 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 text-sm font-bold transition shadow-xl shadow-[#c8ff00]/15">
-            Explore 6 Live Demos &rarr;
-          </a>
-          <a href="#contact" class="px-7 py-3.5 rounded-full bg-transparent hover:bg-white/10 text-white text-sm font-semibold border border-white/25 transition">
-            Get free 24h preview
-          </a>
+
+        <!-- Right Interactive Telemetry Showcase -->
+        <div class="lg:col-span-5">
+          <div class="studio-card rounded-3xl p-4 sm:p-5 space-y-4 relative">
+            <div class="flex items-center justify-between text-[11px] font-mono-label text-zinc-400 px-1">
+              <span class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#c8ff00]"></span>
+                STUDIO BUILD TELEMETRY
+              </span>
+              <span class="text-[#c8ff00]">v16.0 · LIVE</span>
+            </div>
+
+            <div class="relative rounded-2xl overflow-hidden border border-white/10 bg-zinc-950 aspect-[16/11]">
+              <img src="assets/hero.jpg" alt="LocalLift Studio Design &amp; Engineering" class="w-full h-full object-cover opacity-85" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#070709] via-[#070709]/30 to-transparent"></div>
+
+              <!-- Floating Live Lead Notification -->
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#070709]/85 backdrop-blur-md border border-white/15 text-xs shadow-2xl">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-[#c8ff00] shrink-0 animate-ping"></span>
+                  <div class="truncate">
+                    <span class="font-bold text-white">New Inquiry · Cloud DB</span>
+                    <span class="text-zinc-400 block text-[11px] truncate">SmileCraft Dental · Bhopal → Synced</span>
+                  </div>
+                </div>
+                <span class="font-mono-label text-[10px] px-2 py-0.5 rounded bg-[#c8ff00]/15 text-[#c8ff00] border border-[#c8ff00]/30 shrink-0">0.4s</span>
+              </div>
+
+              <!-- Bottom PageSpeed Telemetry -->
+              <div class="absolute bottom-3 left-3 right-3 grid grid-cols-3 gap-2">
+                <div class="rounded-xl bg-[#070709]/90 backdrop-blur border border-white/10 p-2.5 text-center">
+                  <div class="font-mono-label text-lg font-bold text-[#c8ff00]">99</div>
+                  <div class="text-[10px] text-zinc-400 uppercase tracking-wider">Speed</div>
+                </div>
+                <div class="rounded-xl bg-[#070709]/90 backdrop-blur border border-white/10 p-2.5 text-center">
+                  <div class="font-mono-label text-lg font-bold text-white">100</div>
+                  <div class="text-[10px] text-zinc-400 uppercase tracking-wider">SEO</div>
+                </div>
+                <div class="rounded-xl bg-[#070709]/90 backdrop-blur border border-white/10 p-2.5 text-center">
+                  <div class="font-mono-label text-lg font-bold text-[#ff4d2e]">0.6s</div>
+                  <div class="text-[10px] text-zinc-400 uppercase tracking-wider">LCP</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Industry Jump Strip -->
+            <div class="flex items-center justify-between gap-2 pt-1 text-xs">
+              <span class="text-zinc-400 font-mono-label text-[11px]">6 NICHE DEMOS:</span>
+              <div class="flex flex-wrap gap-1.5 justify-end">
+                <a href="#demos" data-jump-demo="dental" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-[#c8ff00] hover:text-zinc-950 text-zinc-300 text-[11px] font-medium transition">Dental</a>
+                <a href="#demos" data-jump-demo="hotel" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-[#c8ff00] hover:text-zinc-950 text-zinc-300 text-[11px] font-medium transition">Hotel</a>
+                <a href="#demos" data-jump-demo="lab" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-[#c8ff00] hover:text-zinc-950 text-zinc-300 text-[11px] font-medium transition">Lab</a>
+                <a href="#demos" data-jump-demo="salon" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-[#c8ff00] hover:text-zinc-950 text-zinc-300 text-[11px] font-medium transition">Salon</a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- 4 Metric Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-6 border-t border-white/10">
-        <div class="brutal-card rounded-2xl p-5">
-          <div class="text-2xl sm:text-3xl font-bold text-[#faf8f5]">3–5 Days</div>
-          <div class="text-xs text-zinc-400 mt-1">Concept to live domain</div>
+      <!-- Architectural 4-Metric Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10 border border-white/10 rounded-2xl bg-[#0b0c10]/80 backdrop-blur">
+        <div class="p-5 sm:p-6">
+          <div class="font-mono-label text-[10px] uppercase tracking-widest text-zinc-500">Launch Window</div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#faf8f5] mt-1">3–5 Days</div>
+          <div class="text-xs text-zinc-400 mt-1">Concept to live SSL domain</div>
         </div>
-        <div class="brutal-card rounded-2xl p-5">
-          <div class="text-2xl sm:text-3xl font-bold text-[#c8ff00]">98+ Score</div>
-          <div class="text-xs text-zinc-400 mt-1">Mobile PageSpeed target</div>
+        <div class="p-5 sm:p-6">
+          <div class="font-mono-label text-[10px] uppercase tracking-widest text-zinc-500">Core Web Vitals</div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#c8ff00] mt-1">98+ Score</div>
+          <div class="text-xs text-zinc-400 mt-1">Mobile PageSpeed verified</div>
         </div>
-        <div class="brutal-card rounded-2xl p-5">
-          <div class="text-2xl sm:text-3xl font-bold text-[#ff4d2e]">0% Fee</div>
-          <div class="text-xs text-zinc-400 mt-1">Zero aggregator commissions</div>
+        <div class="p-5 sm:p-6">
+          <div class="font-mono-label text-[10px] uppercase tracking-widest text-zinc-500">Direct Revenue</div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#ff4d2e] mt-1">0% Fee</div>
+          <div class="text-xs text-zinc-400 mt-1">Zero OTA or portal cuts</div>
         </div>
-        <div class="brutal-card rounded-2xl p-5">
-          <div class="text-2xl sm:text-3xl font-bold text-[#faf8f5]">48 Hours</div>
-          <div class="text-xs text-zinc-400 mt-1">Agency white-label builds</div>
+        <div class="p-5 sm:p-6">
+          <div class="font-mono-label text-[10px] uppercase tracking-widest text-zinc-500">Agency Partner SLA</div>
+          <div class="text-2xl sm:text-3xl font-bold text-[#faf8f5] mt-1">48 Hours</div>
+          <div class="text-xs text-zinc-400 mt-1">White-label client delivery</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Acid-Lime Marquee Ticker -->
-  <div class="bg-[#c8ff00] text-zinc-950 py-3 overflow-hidden border-y border-zinc-950">
+  <div class="bg-[#c8ff00] text-zinc-950 py-3 overflow-hidden border-b border-zinc-950">
     <div class="marquee-track font-mono-label text-xs font-bold uppercase tracking-widest items-center">
-      <span>Web Design <span class="mx-3">✳</span> Sub-Second Speed <span class="mx-3">✳</span> Local Search SEO <span class="mx-3">✳</span> Cloud Lead DB <span class="mx-3">✳</span> 48h White-Label <span class="mx-3">✳</span> Zero Retainers <span class="mx-3">✳</span></span>
-      <span>Web Design <span class="mx-3">✳</span> Sub-Second Speed <span class="mx-3">✳</span> Local Search SEO <span class="mx-3">✳</span> Cloud Lead DB <span class="mx-3">✳</span> 48h White-Label <span class="mx-3">✳</span> Zero Retainers <span class="mx-3">✳</span></span>
+      <span>Custom Web Design <span class="mx-4 opacity-50">✦</span> Sub-Second Speed <span class="mx-4 opacity-50">✦</span> Local Search SEO <span class="mx-4 opacity-50">✦</span> Cloud Lead DB <span class="mx-4 opacity-50">✦</span> 48h White-Label <span class="mx-4 opacity-50">✦</span> Zero Retainers <span class="mx-4 opacity-50">✦</span></span>
+      <span>Custom Web Design <span class="mx-4 opacity-50">✦</span> Sub-Second Speed <span class="mx-4 opacity-50">✦</span> Local Search SEO <span class="mx-4 opacity-50">✦</span> Cloud Lead DB <span class="mx-4 opacity-50">✦</span> 48h White-Label <span class="mx-4 opacity-50">✦</span> Zero Retainers <span class="mx-4 opacity-50">✦</span></span>
     </div>
   </div>
 
-  <!-- / 01 Editorial Statement (Warm Cream Band for Eye-Catching Contrast!) -->
-  <section class="bg-[#f7f5f0] text-zinc-950 py-16 sm:py-20 border-b border-zinc-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-4">
-        <span class="font-mono-label text-xs font-bold uppercase tracking-widest text-[#ff4d2e]">/ 01 &nbsp; Why it matters</span>
+  <!-- / 01 Editorial Statement & Transformation (Warm Paper Contrast Band) -->
+  <section class="bg-[#f5f2eb] text-zinc-950 py-16 sm:py-24 border-b border-zinc-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4 space-y-2">
+          <span class="font-mono-label text-xs font-bold uppercase tracking-widest text-[#ff4d2e]">/ 01 &nbsp; Why it matters</span>
+          <p class="text-xs text-zinc-600 max-w-xs">Stop leaking high-intent Google Maps and Meta Ad clicks to slow templates or 20% commission apps.</p>
+        </div>
+        <div class="lg:col-span-8">
+          <h2 class="text-2xl sm:text-4xl lg:text-[44px] font-bold leading-[1.12] tracking-[-0.025em] text-zinc-950">
+            Most businesses don't need more social noise. They need a <span class="font-serif-display italic font-normal underline decoration-[#ff4d2e] decoration-2 underline-offset-4">faster website</span>, an unmistakable offer, and a direct booking path.
+          </h2>
+        </div>
       </div>
-      <div class="lg:col-span-8 space-y-4">
-        <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-bold leading-[1.15] tracking-tight text-zinc-950">
-          Most businesses don't need more social noise. They need a <span class="font-serif-display italic font-normal underline decoration-[#ff4d2e] decoration-2 underline-offset-4">faster website</span>, a clearer offer, and a direct booking path.
-        </h2>
+
+      <!-- Before vs After Contrast Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+        <div class="rounded-3xl bg-white/75 border border-zinc-300/80 p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-label text-xs font-bold uppercase tracking-wider text-zinc-500">Typical Local Setup</span>
+            <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 font-mono-label text-[11px] font-bold">Leaks Leads</span>
+          </div>
+          <ul class="space-y-3 text-sm text-zinc-700">
+            <li class="flex items-start gap-3"><span class="text-rose-500 font-bold">✕</span><span>5-second bloated WordPress / Wix template on 4G mobile</span></li>
+            <li class="flex items-start gap-3"><span class="text-rose-500 font-bold">✕</span><span>15–25% commission lost to aggregators &amp; OTAs</span></li>
+            <li class="flex items-start gap-3"><span class="text-rose-500 font-bold">✕</span><span>Inquiries buried inside missed calls &amp; scattered DMs</span></li>
+            <li class="flex items-start gap-3"><span class="text-rose-500 font-bold">✕</span><span>Missing LocalBusiness Schema &amp; weak Google Maps rank</span></li>
+          </ul>
+        </div>
+
+        <div class="rounded-3xl bg-[#0a0a0c] text-white border border-zinc-900 p-6 sm:p-8 space-y-4 shadow-2xl">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-label text-xs font-bold uppercase tracking-wider text-[#c8ff00]">LocalLift Studio Build</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#c8ff00] text-zinc-950 font-mono-label text-[11px] font-bold">98+ Ready</span>
+          </div>
+          <ul class="space-y-3 text-sm text-zinc-200">
+            <li class="flex items-start gap-3"><span class="text-[#c8ff00] font-bold">✓</span><span>Under 1s edge-hosted load time even on busy mobile data</span></li>
+            <li class="flex items-start gap-3"><span class="text-[#c8ff00] font-bold">✓</span><span>0% fee direct bookings, table reservations &amp; inquiries</span></li>
+            <li class="flex items-start gap-3"><span class="text-[#c8ff00] font-bold">✓</span><span>Every lead synced instantly to your shared Cloud Team CRM</span></li>
+            <li class="flex items-start gap-3"><span class="text-[#c8ff00] font-bold">✓</span><span>Structured Schema + Google Maps embed indexed from Day 1</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- / 02 Selected work (Interactive 6 Industry Demos) -->
-  <section id="work" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-8 border-b border-white/10">
-    <div class="flex flex-wrap items-end justify-between gap-4">
+  <!-- / 02 Selected Work (Interactive 6 Industry Demos) -->
+  <section id="work" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 space-y-8 border-b border-white/10">
+    <div id="demos"></div>
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div class="space-y-2">
-        <span class="font-mono-label text-xs text-[#c8ff00]">/ 02 &nbsp; Selected work</span>
-        <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">Concept builds for real local businesses</h2>
+        <span class="font-mono-label text-xs text-[#c8ff00] uppercase tracking-widest">/ 02 &nbsp; Selected work</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em]">Interactive builds for real local businesses</h2>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button type="button" data-demo="dental" class="demo-tab px-4 py-1.5 rounded-full text-xs font-bold bg-[#c8ff00] text-zinc-950 transition">Dental</button>
-        <button type="button" data-demo="hotel" class="demo-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 transition">Hotel &amp; Lawn</button>
-        <button type="button" data-demo="restaurant" class="demo-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 transition">Restaurant</button>
-        <button type="button" data-demo="lab" class="demo-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 transition">Diagnostic Lab</button>
-        <button type="button" data-demo="salon" class="demo-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 transition">Salon &amp; Bridal</button>
-        <button type="button" data-demo="fitness" class="demo-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 transition">Gym &amp; Yoga</button>
+        <button type="button" data-demo="dental" class="demo-tab px-4 py-2 rounded-full text-xs font-bold bg-[#c8ff00] text-zinc-950 transition">Dental</button>
+        <button type="button" data-demo="hotel" class="demo-tab px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 transition">Hotel &amp; Lawn</button>
+        <button type="button" data-demo="restaurant" class="demo-tab px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 transition">Restaurant</button>
+        <button type="button" data-demo="lab" class="demo-tab px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 transition">Diagnostic Lab</button>
+        <button type="button" data-demo="salon" class="demo-tab px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 transition">Salon &amp; Bridal</button>
+        <button type="button" data-demo="fitness" class="demo-tab px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 transition">Gym &amp; Yoga</button>
       </div>
     </div>
 
-    <div id="demoPreviewCard" class="brutal-card rounded-3xl p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-      <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-white/15 bg-zinc-950">
-        <div class="px-3.5 py-2.5 bg-zinc-950 border-b border-white/10 flex items-center justify-between gap-2 text-[11px] text-zinc-400">
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#ff4d2e]"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-[#c8ff00]"></span>
+    <!-- Main Demo Stage -->
+    <div id="demoPreviewCard" class="studio-card rounded-3xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-3">
+        <!-- Browser Chrome + Viewport Toggle -->
+        <div id="demoBrowserFrame" class="rounded-2xl overflow-hidden border border-white/15 bg-zinc-950 transition-all duration-300">
+          <div class="px-3.5 py-2.5 bg-[#0d0e12] border-b border-white/10 flex items-center justify-between gap-3 text-[11px] text-zinc-400">
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ff4d2e]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#c8ff00]"></span>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 min-w-0 flex-1 max-w-sm justify-center">
+              <svg class="w-3 h-3 text-[#c8ff00] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c1.1 0 2-.9 2-2V7a2 2 0 10-4 0v2c0 1.1.9 2 2 2zm6 0H6a2 2 0 00-2 2v6a2 2 0 002 2h12a2 2 0 002-2v-6a2 2 0 00-2-2z"/></svg>
+              <span id="demoUrlBar" class="font-mono-label text-[#c8ff00] truncate whitespace-nowrap">locallift-psi.vercel.app/demos/dental/</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" id="viewDesktopBtn" class="px-2 py-0.5 rounded bg-white/10 text-white font-mono-label text-[10px] font-bold">Desk</button>
+              <button type="button" id="viewMobileBtn" class="px-2 py-0.5 rounded text-zinc-400 hover:text-white font-mono-label text-[10px]">Mob</button>
+            </div>
           </div>
-          <span id="demoUrlBar" class="font-mono-label text-[#c8ff00] truncate whitespace-nowrap min-w-0 text-center">locallift-psi.vercel.app/demos/dental/</span>
-          <span class="text-white font-bold shrink-0">Live</span>
+
+          <a id="demoImgLink" href="/demos/dental/" class="block relative aspect-video bg-zinc-900 overflow-hidden group">
+            <div id="demoSkeleton" class="shimmer-box absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs text-zinc-400 pointer-events-none transition-opacity duration-300">
+              <span class="w-6 h-6 rounded-full border-2 border-[#c8ff00] border-t-transparent animate-spin"></span>
+              <span class="font-mono-label text-[10px] uppercase tracking-widest text-[#c8ff00]">Loading Preview...</span>
+            </div>
+            <img id="demoImg" src="assets/dental.jpg" alt="Industry Demo Preview" loading="lazy" decoding="async" class="relative z-10 w-full h-full object-cover group-hover:scale-[1.02] transition-all duration-300 opacity-0" />
+            <div class="absolute bottom-3 right-3 z-20 px-3 py-1.5 rounded-full bg-[#070709]/85 backdrop-blur border border-white/15 text-[11px] font-bold text-white opacity-90 group-hover:opacity-100 transition">
+              Launch Demo ↗
+            </div>
+          </a>
         </div>
-        <a id="demoImgLink" href="/demos/dental/" class="block relative aspect-video bg-zinc-900 overflow-hidden">
-          <div id="demoSkeleton" class="shimmer-box absolute inset-0 flex flex-col items-center justify-center gap-2 text-xs text-zinc-400 pointer-events-none transition-opacity duration-300">
-            <span class="w-6 h-6 rounded-full border-2 border-[#c8ff00] border-t-transparent animate-spin"></span>
-            <span class="font-mono-label text-[10px] uppercase tracking-widest text-[#c8ff00]">Loading Preview...</span>
-          </div>
-          <img id="demoImg" src="assets/dental.jpg" alt="Industry Demo Preview" loading="lazy" decoding="async" class="relative z-10 w-full h-full object-cover hover:scale-[1.01] transition-opacity duration-300 opacity-0" />
-        </a>
       </div>
-      <div class="lg:col-span-5 space-y-4">
-        <span id="demoBadge" class="inline-block font-mono-label px-3 py-1 rounded-full bg-[#ff4d2e]/15 text-[#ff4d2e] border border-[#ff4d2e]/30 text-[11px] font-bold">Concept · Featured</span>
-        <h3 id="demoTitle" class="text-2xl font-bold text-white">SmileCraft Dental &amp; Implant Studio</h3>
+
+      <div class="lg:col-span-5 space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="demoBadge" class="inline-block font-mono-label px-3 py-1 rounded-full bg-[#ff4d2e]/15 text-[#ff4d2e] border border-[#ff4d2e]/30 text-[11px] font-bold">Concept · Featured</span>
+          <span id="demoKpi" class="inline-block font-mono-label px-3 py-1 rounded-full bg-[#c8ff00]/15 text-[#c8ff00] border border-[#c8ff00]/30 text-[11px] font-bold">99 PageSpeed</span>
+        </div>
+
+        <h3 id="demoTitle" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">SmileCraft Dental &amp; Implant Studio</h3>
         <p id="demoDesc" class="text-sm text-zinc-300 leading-relaxed">Built to convert Google Maps visitors into booked appointments with treatment tabs, doctor credentials, and cloud-backed appointment scheduling.</p>
-        <ul id="demoBullets" class="text-xs text-zinc-300 space-y-2 pt-1">
-          <li>✓ Interactive Treatment &amp; Implant Showcase</li>
+
+        <ul id="demoBullets" class="text-xs sm:text-sm text-zinc-300 space-y-2.5 pt-1 border-t border-white/10">
+          <li class="pt-2">✓ Interactive Treatment &amp; Implant Showcase</li>
           <li>✓ Patient Review Trust Strip</li>
           <li>✓ Cloud-Synced Appointment Form</li>
         </ul>
+
         <div class="pt-2 flex flex-wrap gap-3">
-          <a id="demoLink" href="/demos/dental/" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 text-xs font-bold transition">Open Live Demo &rarr;</a>
-          <a href="#contact" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/15 text-xs font-semibold transition">Request Custom</a>
+          <a id="demoLink" href="/demos/dental/" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 text-xs font-bold transition shadow-lg shadow-[#c8ff00]/15">Open Live Demo &rarr;</a>
+          <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/15 text-xs font-semibold transition">Request Similar Build</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6-Card Visual Thumbnail Strip -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <button type="button" data-demo-card="dental" class="demo-mini text-left rounded-2xl p-2.5 border border-[#c8ff00] bg-[#12141a] transition group">
+        <div class="aspect-[16/10] rounded-xl overflow-hidden mb-2 bg-zinc-900">
+          <img src="assets/dental.jpg" alt="Dental Demo" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition" />
+        </div>
+        <div class="text-xs font-bold text-white truncate">SmileCraft Dental</div>
+        <div class="font-mono-label text-[10px] text-[#c8ff00]">Healthcare</div>
+      </button>
+      <button type="button" data-demo-card="hotel" class="demo-mini text-left rounded-2xl p-2.5 border border-white/10 bg-[#0d0e12] hover:border-white/30 transition group">
+        <div class="aspect-[16/10] rounded-xl overflow-hidden mb-2 bg-zinc-900">
+          <img src="assets/hotel.jpg" alt="Hotel Demo" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition" />
+        </div>
+        <div class="text-xs font-bold text-white truncate">Royal Courtyard</div>
+        <div class="font-mono-label text-[10px] text-zinc-400">Hotel &amp; Lawn</div>
+      </button>
+      <button type="button" data-demo-card="restaurant" class="demo-mini text-left rounded-2xl p-2.5 border border-white/10 bg-[#0d0e12] hover:border-white/30 transition group">
+        <div class="aspect-[16/10] rounded-xl overflow-hidden mb-2 bg-zinc-900">
+          <img src="assets/restaurant.jpg" alt="Restaurant Demo" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition" />
+        </div>
+        <div class="text-xs font-bold text-white truncate">Saffron &amp; Ember</div>
+        <div class="font-mono-label text-[10px] text-zinc-400">Restaurant</div>
+      </button>
+      <button type="button" data-demo-card="lab" class="demo-mini text-left rounded-2xl p-2.5 border border-white/10 bg-[#0d0e12] hover:border-white/30 transition group">
+        <div class="aspect-[16/10] rounded-xl overflow-hidden mb-2 bg-zinc-900">
+          <img src="assets/lab.jpg" alt="Diagnostic Lab Demo" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition" />
+        </div>
+        <div class="text-xs font-bold text-white truncate">Precision Lab</div>
+        <div class="font-mono-label text-[10px] text-zinc-400">Diagnostics</div>
+      </button>
+      <button type="button" data-demo-card="salon" class="demo-mini text-left rounded-2xl p-2.5 border border-white/10 bg-[#0d0e12] hover:border-white/30 transition group">
+        <div class="aspect-[16/10] rounded-xl overflow-hidden mb-2 bg-zinc-900">
+          <img src="assets/salon.jpg" alt="Salon Demo" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition" />
+        </div>
+        <div class="text-xs font-bold text-white truncate">GlowCraft Salon</div>
+        <div class="font-mono-label text-[10px] text-zinc-400">Bridal &amp; Hair</div>
+      </button>
+      <button type="button" data-demo-card="fitness" class="demo-mini text-left rounded-2xl p-2.5 border border-white/10 bg-[#0d0e12] hover:border-white/30 transition group">
+        <div class="aspect-[16/10] rounded-xl overflow-hidden mb-2 bg-zinc-900">
+          <img src="assets/fitness.jpg" alt="Fitness Demo" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition" />
+        </div>
+        <div class="text-xs font-bold text-white truncate">IronPulse Gym</div>
+        <div class="font-mono-label text-[10px] text-zinc-400">Fitness &amp; Yoga</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- / 03 Capabilities Bento Grid -->
+  <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 space-y-10 border-b border-white/10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-2">
+        <span class="font-mono-label text-xs text-[#c8ff00] uppercase tracking-widest">/ 03 &nbsp; What we engineer</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em]">Design, speed, and search — built as one system.</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-zinc-400 max-w-md">Every site ships without heavy page builders, meaning instant mobile rendering and native lead capture.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Card 1: 7 Cols -->
+      <div class="lg:col-span-7 studio-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-label text-xs text-[#c8ff00] font-bold">01 · PERFORMANCE ARCHITECTURE</span>
+            <span class="font-mono-label text-[11px] px-2.5 py-0.5 rounded-full bg-[#c8ff00]/15 text-[#c8ff00]">98+ Target</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">Bespoke Mobile-First UI &amp; Sub-Second Speed</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed max-w-xl">Zero WordPress plugin bloat. Clean semantic HTML and edge delivery mean paid ad clicks land instantaneously—cutting bounce rates in half.</p>
+        </div>
+
+        <div class="rounded-2xl bg-[#070709] border border-white/10 p-4 space-y-3 text-xs">
+          <div>
+            <div class="flex justify-between mb-1.5"><span class="text-white font-semibold">LocalLift Edge Build</span><span class="font-mono-label text-[#c8ff00] font-bold">0.6s · 98%</span></div>
+            <div class="h-2.5 rounded-full bg-zinc-800 overflow-hidden"><div class="h-full bg-[#c8ff00] rounded-full" style="width:98%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1.5"><span class="text-zinc-400">Typical WordPress / Wix Template</span><span class="font-mono-label text-[#ff4d2e] font-bold">4.8s · 46%</span></div>
+            <div class="h-2.5 rounded-full bg-zinc-800 overflow-hidden"><div class="h-full bg-[#ff4d2e] rounded-full" style="width:46%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: 5 Cols -->
+      <div class="lg:col-span-5 studio-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <span class="font-mono-label text-xs text-[#ff4d2e] font-bold">02 · LOCAL SEARCH SEO</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">Schema &amp; Google Maps Indexing</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Built-in <code class="font-mono-label text-[#c8ff00] text-xs">LocalBusiness</code> JSON-LD schema, city-niche headings, and clean sitemaps so Google understands exactly where you serve.</p>
+        </div>
+        <div class="rounded-2xl bg-[#070709] border border-white/10 p-4 font-mono-label text-[11px] text-zinc-300 space-y-1">
+          <div class="text-zinc-500">// Embedded Search Signals</div>
+          <div><span class="text-[#c8ff00]">"@type"</span>: "LocalBusiness",</div>
+          <div><span class="text-[#c8ff00]">"areaServed"</span>: ["City", "Near Me"],</div>
+          <div><span class="text-[#c8ff00]">"mapsPack"</span>: "Verified + Embedded"</div>
+        </div>
+      </div>
+
+      <!-- Card 3: 5 Cols -->
+      <div class="lg:col-span-5 studio-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <div class="space-y-3">
+          <span class="font-mono-label text-xs text-[#c8ff00] font-bold">03 · CLOUD LEAD DB</span>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">Shared Cloud Inquiry &amp; Booking DB</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Every form submission, trial pass, or table request syncs straight into your team CRM plus instant WhatsApp handoff.</p>
+        </div>
+        <div class="rounded-2xl bg-[#070709] border border-white/10 p-3.5 space-y-2 text-xs">
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.03] border border-white/5">
+            <span class="font-semibold text-white">Aarav Mehta · Implant</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#c8ff00]/15 text-[#c8ff00] font-mono-label text-[10px]">NEW</span>
+          </div>
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/[0.03] border border-white/5">
+            <span class="font-semibold text-white">Royal Lawn · Dec 14</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/10 text-zinc-200 font-mono-label text-[10px]">BOOKED</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: 7 Cols -->
+      <div class="lg:col-span-7 studio-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-48 h-48 bg-[#c8ff00]/10 blur-3xl pointer-events-none"></div>
+        <div class="space-y-3 relative">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-label text-xs text-white font-bold">04 · AGENCY PARTNER TRACK</span>
+            <span class="font-mono-label text-[11px] px-2.5 py-0.5 rounded-full bg-[#ff4d2e]/15 text-[#ff4d2e] border border-[#ff4d2e]/30">48h SLA</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-bold text-white">White-Label Builds for Marketing &amp; Ad Agencies</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed max-w-xl">Running Meta Ads or Reels retainers? Outsource client landing pages to us for ₹5,000 flat and deliver in 48 hours under your agency's name—keeping 65%+ net margin.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 relative">
+          <a href="/audit" class="px-5 py-2.5 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 text-xs font-bold transition">Open Agency Margin Audit &rarr;</a>
+          <a href="#estimator" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 text-zinc-200 border border-white/15 text-xs font-semibold transition">Estimate Profit</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- / 03 What we do -->
-  <section id="services" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-8 border-b border-white/10">
-    <div class="space-y-2">
-      <span class="font-mono-label text-xs text-[#c8ff00]">/ 03 &nbsp; What we do</span>
-      <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">Design, speed, and search — engineered together.</h2>
+  <!-- / 04 Studio Process -->
+  <section id="process" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 space-y-10 border-b border-white/10">
+    <div class="space-y-2 max-w-2xl">
+      <span class="font-mono-label text-xs text-[#c8ff00] uppercase tracking-widest">/ 04 &nbsp; How we work</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-[-0.025em]">Preview first. Pay only when you love it.</h2>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="brutal-card rounded-2xl p-6 space-y-3">
-        <span class="font-mono-label text-xs text-[#c8ff00] font-bold">01</span>
-        <h3 class="text-base font-bold text-white">Custom Web Design</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">Bespoke, mobile-first layouts built to turn cold visitors into booked calls.</p>
-      </div>
-      <div class="brutal-card rounded-2xl p-6 space-y-3">
-        <span class="font-mono-label text-xs text-[#ff4d2e] font-bold">02</span>
-        <h3 class="text-base font-bold text-white">98+ Speed Architecture</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">Zero WordPress bloat—loads instantaneously even on busy 4G networks.</p>
-      </div>
-      <div class="brutal-card rounded-2xl p-6 space-y-3">
-        <span class="font-mono-label text-xs text-[#c8ff00] font-bold">03</span>
-        <h3 class="text-base font-bold text-white">Local Search SEO</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">LocalBusiness Schema, Google Maps embed, and city keywords baked in.</p>
-      </div>
-      <div class="brutal-card rounded-2xl p-6 space-y-3">
-        <span class="font-mono-label text-xs text-white font-bold">04</span>
-        <h3 class="text-base font-bold text-white">Cloud Lead &amp; CRM DB</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">Every inquiry syncs to your shared team dashboard and WhatsApp.</p>
-      </div>
-    </div>
-  </section>
 
-  <!-- / 04 The Transformation -->
-  <section class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-8 border-b border-white/10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-6 space-y-4">
-        <span class="font-mono-label text-xs text-[#ff4d2e]">/ 04 &nbsp; The transformation</span>
-        <h2 class="text-2xl sm:text-4xl font-bold text-white leading-tight">From ignored directory links to <span class="font-serif-display italic font-normal text-[#c8ff00]">direct bookings.</span></h2>
-        <div class="space-y-2.5 pt-2 text-xs sm:text-sm">
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-zinc-900 border border-white/10">
-            <span class="text-zinc-400">Slow 5s template</span>
-            <span class="text-[#c8ff00] font-bold">&rarr; Under 1s load time</span>
-          </div>
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-zinc-900 border border-white/10">
-            <span class="text-zinc-400">15–25% OTA commission</span>
-            <span class="text-[#c8ff00] font-bold">&rarr; 0% direct inquiries</span>
-          </div>
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-zinc-900 border border-white/10">
-            <span class="text-zinc-400">Buried DMs &amp; missed calls</span>
-            <span class="text-[#c8ff00] font-bold">&rarr; Shared Cloud Lead DB</span>
-          </div>
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-zinc-900 border border-white/10">
-            <span class="text-zinc-400">Invisible on Google</span>
-            <span class="text-[#c8ff00] font-bold">&rarr; Schema + Maps indexed</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-6 brutal-card rounded-3xl p-6 space-y-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="studio-card rounded-3xl p-6 space-y-3 relative">
         <div class="flex items-center justify-between">
-          <div>
-            <div class="font-mono-label text-[11px] text-[#c8ff00] uppercase">Performance Benchmark</div>
-            <h3 class="text-lg font-bold text-white mt-0.5">Speed &amp; SEO Signals</h3>
-          </div>
-          <span class="px-3 py-1 rounded-full bg-[#c8ff00] text-zinc-950 text-[11px] font-bold">98+ Target</span>
+          <span class="w-9 h-9 rounded-xl bg-[#c8ff00] text-zinc-950 font-mono-label text-xs font-bold flex items-center justify-center">01</span>
+          <span class="font-mono-label text-[11px] text-[#c8ff00]">24 Hours</span>
         </div>
-        <div class="space-y-3 text-xs">
+        <h3 class="text-base font-bold text-white pt-1">Free Live Sample</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">Submit your business details below and review a custom live preview link before paying a single rupee.</p>
+      </div>
+
+      <div class="studio-card rounded-3xl p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="w-9 h-9 rounded-xl bg-[#ff4d2e] text-white font-mono-label text-xs font-bold flex items-center justify-center">02</span>
+          <span class="font-mono-label text-[11px] text-[#ff4d2e]">Kickoff</span>
+        </div>
+        <h3 class="text-base font-bold text-white pt-1">50% Advance &amp; Assets</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">Approve the direction, share your clinic/property photos and rate card, and kick off build immediately.</p>
+      </div>
+
+      <div class="studio-card rounded-3xl p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="w-9 h-9 rounded-xl bg-white/10 text-white font-mono-label text-xs font-bold flex items-center justify-center border border-white/15">03</span>
+          <span class="font-mono-label text-[11px] text-zinc-300">Day 2–4</span>
+        </div>
+        <h3 class="text-base font-bold text-white pt-1">Cloud DB + 98+ Speed</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">We wire your Cloud Lead DB, WhatsApp alerts, Google Maps embed, and LocalBusiness SEO schema.</p>
+      </div>
+
+      <div class="studio-card rounded-3xl p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="w-9 h-9 rounded-xl bg-white text-zinc-950 font-mono-label text-xs font-bold flex items-center justify-center">04</span>
+          <span class="font-mono-label text-[11px] text-white">Launch</span>
+        </div>
+        <h3 class="text-base font-bold text-white pt-1">Domain &amp; Handover</h3>
+        <p class="text-xs text-zinc-400 leading-relaxed">Connect your custom domain with SSL, verify Google Search indexing, and hand over 100% ownership.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- / 05 Dual-Mode ROI & Margin Estimator -->
+  <section id="estimator" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 border-b border-white/10">
+    <div class="studio-card rounded-3xl p-6 sm:p-10 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
+        <div class="space-y-1">
+          <span class="font-mono-label text-xs text-[#c8ff00] uppercase tracking-widest">/ 05 &nbsp; Payback calculator</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Search SEO &amp; Agency ROI Estimator</h2>
+        </div>
+        <div class="inline-flex p-1 rounded-full bg-[#070709] border border-white/15 self-start sm:self-auto">
+          <button type="button" id="modeBizBtn" class="px-4 py-1.5 rounded-full bg-[#c8ff00] text-zinc-950 text-xs font-bold transition">Business Owner</button>
+          <button type="button" id="modeAgencyBtn" class="px-4 py-1.5 rounded-full text-zinc-400 hover:text-white text-xs font-semibold transition">Agency Partner</button>
+        </div>
+      </div>
+
+      <!-- Business Mode -->
+      <div id="bizEstimatorPanel" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <p class="text-sm text-zinc-400">Slide your average customer value and monthly Google inquiries to see projected monthly revenue lift.</p>
           <div>
-            <div class="flex justify-between mb-1"><span class="text-zinc-300">Mobile Performance</span><span class="font-mono-label text-[#c8ff00] font-bold">98%</span></div>
-            <div class="h-2 rounded-full bg-zinc-800 overflow-hidden"><div class="h-full bg-[#c8ff00] rounded-full" style="width:98%"></div></div>
+            <label for="ticketSlider" class="flex justify-between text-xs font-semibold text-zinc-300 mb-2.5">
+              <span>Average Customer Value (₹)</span>
+              <span id="ticketVal" class="font-mono-label text-[#c8ff00] font-bold">₹2,500</span>
+            </label>
+            <input id="ticketSlider" type="range" min="500" max="25000" step="500" value="2500" class="w-full range-lime cursor-pointer" />
           </div>
           <div>
-            <div class="flex justify-between mb-1"><span class="text-zinc-300">Technical SEO &amp; Schema</span><span class="font-mono-label text-[#ff4d2e] font-bold">100%</span></div>
-            <div class="h-2 rounded-full bg-zinc-800 overflow-hidden"><div class="h-full bg-[#ff4d2e] rounded-full" style="width:100%"></div></div>
-          </div>
-          <div>
-            <div class="flex justify-between mb-1"><span class="text-zinc-300">Accessibility &amp; Mobile UX</span><span class="font-mono-label text-white font-bold">96%</span></div>
-            <div class="h-2 rounded-full bg-zinc-800 overflow-hidden"><div class="h-full bg-white rounded-full" style="width:96%"></div></div>
+            <label for="leadsSlider" class="flex justify-between text-xs font-semibold text-zinc-300 mb-2.5">
+              <span>New Monthly Inquiries from Google</span>
+              <span id="leadsVal" class="font-mono-label text-[#ff4d2e] font-bold">15 inquiries/mo</span>
+            </label>
+            <input id="leadsSlider" type="range" min="5" max="60" step="5" value="15" class="w-full range-coral cursor-pointer" />
           </div>
         </div>
-        <div class="rounded-2xl overflow-hidden border border-white/10">
-          <img src="assets/hero.jpg" alt="LocalLift Studio Workspace" loading="lazy" decoding="async" class="w-full h-44 object-cover" />
+        <div class="lg:col-span-5 bg-[#070709] rounded-2xl border border-[#c8ff00]/35 p-6 sm:p-8 space-y-3 text-center">
+          <div class="font-mono-label text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Estimated Monthly Revenue Lift</div>
+          <div id="roiOutput" class="text-3xl sm:text-5xl font-bold text-[#c8ff00] tracking-tight">₹37,500 / mo</div>
+          <p id="roiPaybackNote" class="text-xs text-zinc-400">Pays back a full Diamond Search SEO setup in ~12 days.</p>
+        </div>
+      </div>
+
+      <!-- Agency Mode -->
+      <div id="agencyEstimatorPanel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <p class="text-sm text-zinc-400">White-label builds cost ₹5,000 flat with 48h delivery. Calculate your agency's monthly extra profit.</p>
+          <div>
+            <label for="agBuildsHome" class="flex justify-between text-xs font-semibold text-zinc-300 mb-2.5">
+              <span>Client Sites Delivered / Month</span>
+              <span id="agBuildsHomeVal" class="font-mono-label text-[#c8ff00] font-bold">4 builds/mo</span>
+            </label>
+            <input id="agBuildsHome" type="range" min="1" max="15" step="1" value="4" class="w-full range-lime cursor-pointer" />
+          </div>
+          <div>
+            <label for="agPriceHome" class="flex justify-between text-xs font-semibold text-zinc-300 mb-2.5">
+              <span>Your Client Billing Price (₹)</span>
+              <span id="agPriceHomeVal" class="font-mono-label text-[#ff4d2e] font-bold">₹15,000</span>
+            </label>
+            <input id="agPriceHome" type="range" min="8000" max="35000" step="1000" value="15000" class="w-full range-coral cursor-pointer" />
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-[#070709] rounded-2xl border border-[#c8ff00]/35 p-6 sm:p-8 space-y-3 text-center">
+          <div class="font-mono-label text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Net Agency Profit Kept / Month</div>
+          <div id="agProfitHomeOut" class="text-3xl sm:text-5xl font-bold text-[#c8ff00] tracking-tight">₹40,000 / mo</div>
+          <p id="agMarginHomeNote" class="text-xs text-zinc-400">67% pure margin · ₹10,000 net per build.</p>
+          <a href="/audit" class="inline-flex pt-1 text-xs font-bold text-white hover:text-[#c8ff00] underline underline-offset-4">Open Full 4-Lens Agency Audit &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- / 05 How we work -->
-  <section id="process" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-8 border-b border-white/10">
-    <div class="space-y-2">
-      <span class="font-mono-label text-xs text-[#c8ff00]">/ 05 &nbsp; How we work</span>
-      <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">Preview first. Pay only when you love it.</h2>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="brutal-card rounded-2xl p-5 space-y-2">
-        <span class="font-mono-label text-xs font-bold text-[#c8ff00]">01 · 24h Preview</span>
-        <h3 class="text-sm font-bold text-white">Free Live Sample</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">Submit your details below and review a live custom preview before paying a rupee.</p>
-      </div>
-      <div class="brutal-card rounded-2xl p-5 space-y-2">
-        <span class="font-mono-label text-xs font-bold text-[#ff4d2e]">02 · Kickoff</span>
-        <h3 class="text-sm font-bold text-white">50% Advance &amp; Assets</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">Approve the preview, share your photos and price list, and kick off immediately.</p>
-      </div>
-      <div class="brutal-card rounded-2xl p-5 space-y-2">
-        <span class="font-mono-label text-xs font-bold text-[#c8ff00]">03 · Build</span>
-        <h3 class="text-sm font-bold text-white">Cloud DB + 98+ Speed</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">We wire your Cloud Lead DB, Google Maps embed, and LocalBusiness SEO schema.</p>
-      </div>
-      <div class="brutal-card rounded-2xl p-5 space-y-2">
-        <span class="font-mono-label text-xs font-bold text-white">04 · Launch</span>
-        <h3 class="text-sm font-bold text-white">Domain &amp; Handover</h3>
-        <p class="text-xs text-zinc-400 leading-relaxed">Connect your custom domain with SSL, verify Google indexing, and go live.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- / 06 ROI Estimator -->
-  <section id="estimator" class="max-w-6xl mx-auto px-4 sm:px-6 py-14 border-b border-white/10">
-    <div class="brutal-card rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-      <div class="space-y-4">
-        <span class="font-mono-label text-xs text-[#c8ff00]">/ 06 &nbsp; Payback calculator</span>
-        <h2 class="text-2xl font-bold text-white">Search SEO ROI Estimator</h2>
-        <p class="text-sm text-zinc-400">Slide your average customer value and monthly Google inquiries to see exact revenue lift.</p>
-        <div>
-          <label for="ticketSlider" class="flex justify-between text-xs font-semibold text-zinc-300 mb-1.5">
-            <span>Average Customer Value (₹)</span>
-            <span id="ticketVal" class="text-[#c8ff00] font-bold">₹2,500</span>
-          </label>
-          <input id="ticketSlider" type="range" min="500" max="25000" step="500" value="2500" class="w-full accent-[#c8ff00] cursor-pointer" />
+  <!-- / 06 Pricing (Warm Paper Contrast Band) -->
+  <section id="pricing" class="bg-[#f5f2eb] text-zinc-950 py-16 sm:py-24 border-b border-zinc-300/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-2xl">
+          <span class="font-mono-label text-xs font-bold uppercase tracking-widest text-[#ff4d2e]">/ 06 &nbsp; Ways to work together</span>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-zinc-950">Honest, one-time pricing.</h2>
+          <p class="text-sm text-zinc-600">Fixed packages with zero mandatory monthly retainers. You own 100% of your site and domain.</p>
         </div>
-        <div>
-          <label for="leadsSlider" class="flex justify-between text-xs font-semibold text-zinc-300 mb-1.5">
-            <span>New Monthly Inquiries from Google</span>
-            <span id="leadsVal" class="text-[#ff4d2e] font-bold">15 inquiries/mo</span>
-          </label>
-          <input id="leadsSlider" type="range" min="5" max="60" step="5" value="15" class="w-full accent-[#ff4d2e] cursor-pointer" />
+        <div class="font-mono-label text-xs text-zinc-600 bg-white px-4 py-2 rounded-full border border-zinc-300">
+          50% Advance · 50% On Launch
         </div>
       </div>
-      <div class="bg-[#09090b] rounded-2xl border border-[#c8ff00]/40 p-6 space-y-3 text-center">
-        <div class="font-mono-label text-[11px] uppercase tracking-wider text-zinc-400 font-semibold">Estimated Monthly Revenue Lift</div>
-        <div id="roiOutput" class="text-3xl sm:text-4xl font-bold text-[#c8ff00]">₹37,500 / mo</div>
-        <p class="text-xs text-zinc-400">Even 3–4 new bookings cover a full Diamond Search SEO setup in month one.</p>
-      </div>
-    </div>
-  </section>
 
-  <!-- / 07 Pricing (Warm Cream Band for bold contrast!) -->
-  <section id="pricing" class="bg-[#f7f5f0] text-zinc-950 py-16 sm:py-20 border-b border-zinc-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
-      <div class="space-y-2 max-w-2xl">
-        <span class="font-mono-label text-xs font-bold uppercase tracking-widest text-[#ff4d2e]">/ 07 &nbsp; Ways to work together</span>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950">Honest, one-time pricing.</h2>
-        <p class="text-sm text-zinc-600">Fixed packages with zero mandatory monthly agency retainers.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
         <!-- Silver -->
-        <div class="bg-white rounded-3xl border border-zinc-200 p-6 flex flex-col justify-between space-y-6 shadow-sm">
-          <div class="space-y-3">
-            <div class="font-mono-label text-xs font-bold uppercase text-zinc-500">Silver</div>
+        <div class="bg-white rounded-3xl border border-zinc-300/80 p-7 flex flex-col justify-between space-y-7 shadow-sm hover:shadow-lg transition">
+          <div class="space-y-3.5">
+            <div class="font-mono-label text-xs font-bold uppercase tracking-wider text-zinc-500">Silver</div>
             <h3 class="text-xl font-bold text-zinc-950">Website Only</h3>
-            <div class="text-3xl font-bold text-zinc-950">₹4,999 <span class="text-xs font-normal text-zinc-500">one-time</span></div>
-            <p class="text-xs text-zinc-600">Best for businesses moving off Justdial or Instagram onto their own fast site.</p>
-            <ul class="text-sm text-zinc-700 space-y-2 pt-2">
+            <div class="text-4xl font-bold text-zinc-950 tracking-tight">₹4,999 <span class="text-xs font-normal text-zinc-500">one-time</span></div>
+            <p class="text-xs text-zinc-600 leading-relaxed">Best for businesses moving off Justdial or Instagram onto their own fast site.</p>
+            <ul class="text-sm text-zinc-700 space-y-2.5 pt-3 border-t border-zinc-200">
               <li>✓ Responsive 5-section custom website</li>
               <li>✓ Direct online booking &amp; WhatsApp capture</li>
               <li>✓ Google Maps location &amp; reviews embed</li>
               <li>✓ SSL security &amp; mobile-first UI</li>
             </ul>
           </div>
-          <button type="button" data-select-plan="Silver (Website Only)" class="plan-btn w-full py-3 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold transition">
+          <button type="button" data-select-plan="Silver (Website Only)" class="plan-btn w-full py-3.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold transition">
             Start with Silver
           </button>
         </div>
 
-        <!-- Gold -->
-        <div class="relative rounded-3xl bg-[#09090b] text-white border-2 border-zinc-950 p-6 flex flex-col justify-between space-y-6 shadow-2xl">
-          <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-[#c8ff00] text-zinc-950 text-[11px] font-bold tracking-wide">MOST POPULAR</span>
-          <div class="space-y-3">
-            <div class="font-mono-label text-xs font-bold uppercase text-[#c8ff00]">Gold</div>
+        <!-- Gold (Featured Obsidian Card) -->
+        <div class="relative rounded-3xl bg-[#070709] text-white border-2 border-zinc-950 p-7 flex flex-col justify-between space-y-7 shadow-2xl md:-translate-y-2">
+          <span class="absolute -top-3.5 right-7 px-3.5 py-1 rounded-full bg-[#c8ff00] text-zinc-950 font-mono-label text-[11px] font-bold tracking-wide shadow">MOST POPULAR</span>
+          <div class="space-y-3.5">
+            <div class="font-mono-label text-xs font-bold uppercase tracking-wider text-[#c8ff00]">Gold</div>
             <h3 class="text-xl font-bold text-white">Website + Web SEO</h3>
-            <div class="text-3xl font-bold text-white">₹8,999 <span class="text-xs font-normal text-zinc-400">one-time</span></div>
-            <p class="text-xs text-zinc-300">Built for clinics, hotels &amp; brands that want Google-ready structure &amp; speed.</p>
-            <ul class="text-sm text-zinc-200 space-y-2 pt-2">
+            <div class="text-4xl font-bold text-white tracking-tight">₹8,999 <span class="text-xs font-normal text-zinc-400">one-time</span></div>
+            <p class="text-xs text-zinc-300 leading-relaxed">Built for clinics, hotels &amp; brands that want Google-ready structure, speed &amp; CRM.</p>
+            <ul class="text-sm text-zinc-200 space-y-2.5 pt-3 border-t border-white/15">
               <li>✓ Everything in Silver Plan</li>
               <li>✓ Complete On-Page Web SEO &amp; meta tags</li>
               <li>✓ LocalBusiness Schema &amp; sitemap indexing</li>
               <li>✓ Built-in Cloud Lead &amp; Booking Database</li>
             </ul>
           </div>
-          <button type="button" data-select-plan="Gold (Website + Web SEO)" class="plan-btn w-full py-3 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 text-xs font-bold transition">
+          <button type="button" data-select-plan="Gold (Website + Web SEO)" class="plan-btn w-full py-3.5 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 text-xs font-bold transition shadow-lg shadow-[#c8ff00]/20">
             Start with Gold
           </button>
         </div>
 
         <!-- Diamond -->
-        <div class="bg-white rounded-3xl border border-zinc-200 p-6 flex flex-col justify-between space-y-6 shadow-sm">
-          <div class="space-y-3">
-            <div class="font-mono-label text-xs font-bold uppercase text-[#ff4d2e]">Diamond</div>
+        <div class="bg-white rounded-3xl border border-zinc-300/80 p-7 flex flex-col justify-between space-y-7 shadow-sm hover:shadow-lg transition">
+          <div class="space-y-3.5">
+            <div class="font-mono-label text-xs font-bold uppercase tracking-wider text-[#ff4d2e]">Diamond</div>
             <h3 class="text-xl font-bold text-zinc-950">Search SEO + Website</h3>
-            <div class="text-3xl font-bold text-zinc-950">₹14,999 <span class="text-xs font-normal text-zinc-500">complete setup</span></div>
-            <p class="text-xs text-zinc-600">For market leaders aiming to rank #1 on Google Search &amp; Google Maps.</p>
-            <ul class="text-sm text-zinc-700 space-y-2 pt-2">
+            <div class="text-4xl font-bold text-zinc-950 tracking-tight">₹14,999 <span class="text-xs font-normal text-zinc-500">complete setup</span></div>
+            <p class="text-xs text-zinc-600 leading-relaxed">For market leaders aiming to rank #1 on Google Search &amp; Google Maps.</p>
+            <ul class="text-sm text-zinc-700 space-y-2.5 pt-3 border-t border-zinc-200">
               <li>✓ Everything in Gold Plan</li>
               <li>✓ Google Business Profile (Maps) optimization</li>
               <li>✓ City + Niche keyword targeting &amp; citations</li>
               <li>✓ Shared Team CRM + rank &amp; click setup</li>
             </ul>
           </div>
-          <button type="button" data-select-plan="Diamond (Search SEO + Website)" class="plan-btn w-full py-3 rounded-full bg-[#ff4d2e] hover:bg-[#e63e20] text-white text-xs font-bold transition">
+          <button type="button" data-select-plan="Diamond (Search SEO + Website)" class="plan-btn w-full py-3.5 rounded-full bg-[#ff4d2e] hover:bg-[#e63e20] text-white text-xs font-bold transition">
             Start with Diamond
           </button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- / 08 FAQ -->
-  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 space-y-6">
-    <div class="space-y-2 text-center">
-      <span class="font-mono-label text-xs text-[#c8ff00]">/ 08 &nbsp; FAQ</span>
-      <h2 class="text-2xl sm:text-3xl font-bold text-white">Questions, answered honestly.</h2>
-    </div>
-    <div class="space-y-2.5">
-      <details class="brutal-card rounded-2xl p-4" open>
-        <summary class="cursor-pointer font-semibold text-sm text-white flex justify-between items-center">
-          <span>Are there any monthly agency fees?</span>
-          <svg class="w-4 h-4 text-[#c8ff00] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-        </summary>
-        <p class="text-xs text-zinc-400 mt-2 leading-relaxed">No. Silver, Gold, and Diamond are one-time setup packages. Your site runs on fast edge hosting with zero mandatory monthly retainers.</p>
-      </details>
-      <details class="brutal-card rounded-2xl p-4">
-        <summary class="cursor-pointer font-semibold text-sm text-white flex justify-between items-center">
-          <span>How does the built-in Cloud Lead &amp; Booking Database work?</span>
-          <svg class="w-4 h-4 text-[#c8ff00] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-        </summary>
-        <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Every appointment, table reservation, or inquiry submitted on your website is saved directly to a secure cloud database so your whole team can track and follow up.</p>
-      </details>
-      <details class="brutal-card rounded-2xl p-4">
-        <summary class="cursor-pointer font-semibold text-sm text-white flex justify-between items-center">
-          <span>Do I own my domain and website?</span>
-          <svg class="w-4 h-4 text-[#c8ff00] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-        </summary>
-        <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Yes, 100%. Your custom domain is registered under your business name, and you receive full ownership at launch.</p>
-      </details>
-      <details class="brutal-card rounded-2xl p-4">
-        <summary class="cursor-pointer font-semibold text-sm text-white flex justify-between items-center">
-          <span>Do you work with marketing agencies (white-label)?</span>
-          <svg class="w-4 h-4 text-[#c8ff00] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-        </summary>
-        <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Yes—we ship 48-hour white-label websites and landing pages for ad, reels, and branding agencies so you keep the full client margin.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- / 09 Contact Form -->
-  <section id="contact" class="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
-    <div class="brutal-card rounded-3xl border-[#c8ff00]/30 p-6 sm:p-8 space-y-5">
-      <div class="text-center space-y-1.5">
-        <div id="selectedPlanBanner" class="hidden inline-block px-3 py-1 rounded-full bg-[#c8ff00]/15 border border-[#c8ff00]/40 text-[#c8ff00] text-xs font-bold mb-1"></div>
-        <span class="font-mono-label text-xs text-[#c8ff00] block">Let's build something</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Request Your Free 24h Sample Website</h2>
-        <p class="text-sm text-zinc-400">Tell us your business details and we'll send a tailored preview link within 24 hours.</p>
+      <!-- White-Label Agency Callout Strip -->
+      <div class="rounded-2xl bg-white border border-zinc-300/80 p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="font-mono-label text-[11px] font-bold uppercase tracking-wider text-[#ff4d2e]">For Marketing &amp; Creative Agencies</div>
+          <p class="text-sm font-semibold text-zinc-950">Need white-label client websites in 48 hours? Flat ₹5,000/build with zero dev overhead.</p>
+        </div>
+        <a href="/audit" class="px-5 py-2.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold shrink-0 transition">
+          Launch Margin Audit &rarr;
+        </a>
       </div>
-      <form id="inquiryForm" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <input id="inqBiz" type="text" required placeholder="Business Name" class="w-full rounded-xl bg-[#09090b] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#c8ff00]" />
-          <input id="inqCity" type="text" required placeholder="City (e.g. Bhopal, Indore, Jaipur)" class="w-full rounded-xl bg-[#09090b] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#c8ff00]" />
+    </div>
+  </section>
+
+  <!-- / 07 FAQ -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-8">
+    <div class="space-y-2 text-center">
+      <span class="font-mono-label text-xs text-[#c8ff00] uppercase tracking-widest">/ 07 &nbsp; FAQ</span>
+      <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">Questions, answered honestly.</h2>
+    </div>
+
+    <div class="space-y-3">
+      <details class="studio-card rounded-2xl p-5" open>
+        <summary class="cursor-pointer font-semibold text-sm sm:text-base text-white flex justify-between items-center gap-4">
+          <span>Are there any monthly agency fees?</span>
+          <svg class="faq-plus w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </summary>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">No. Silver, Gold, and Diamond are one-time setup packages. Your site runs on fast edge hosting with zero mandatory monthly retainers.</p>
+      </details>
+
+      <details class="studio-card rounded-2xl p-5">
+        <summary class="cursor-pointer font-semibold text-sm sm:text-base text-white flex justify-between items-center gap-4">
+          <span>How does the built-in Cloud Lead &amp; Booking Database work?</span>
+          <svg class="faq-plus w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </summary>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">Every appointment, table reservation, or inquiry submitted on your website is saved directly to a secure cloud database so your whole team can track and follow up.</p>
+      </details>
+
+      <details class="studio-card rounded-2xl p-5">
+        <summary class="cursor-pointer font-semibold text-sm sm:text-base text-white flex justify-between items-center gap-4">
+          <span>Do I own my domain and website?</span>
+          <svg class="faq-plus w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </summary>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">Yes, 100%. Your custom domain is registered under your business name, and you receive full ownership at launch.</p>
+      </details>
+
+      <details class="studio-card rounded-2xl p-5">
+        <summary class="cursor-pointer font-semibold text-sm sm:text-base text-white flex justify-between items-center gap-4">
+          <span>Do you work with marketing agencies (white-label)?</span>
+          <svg class="faq-plus w-4 h-4 text-zinc-400 shrink-0 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        </summary>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-3 leading-relaxed">Yes—we ship 48-hour white-label websites and landing pages for ad, reels, and branding agencies so you keep the full client margin.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- / 08 Split Conversion Hub (Contact Form) -->
+  <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+    <div id="contactCard" class="studio-card rounded-3xl border-[#c8ff00]/30 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start transition-all">
+      <!-- Left Info -->
+      <div class="lg:col-span-5 space-y-5">
+        <div id="selectedPlanBanner" class="hidden inline-block px-3.5 py-1 rounded-full bg-[#c8ff00]/15 border border-[#c8ff00]/40 text-[#c8ff00] font-mono-label text-xs font-bold"></div>
+        <div class="space-y-2">
+          <span class="font-mono-label text-xs text-[#c8ff00] uppercase tracking-widest block">/ 08 &nbsp; Free 24h preview</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Request Your Tailored Sample Website</h2>
+          <p class="text-sm text-zinc-400 leading-relaxed">Share your business name and city. We'll build a live interactive preview link within 24 hours—zero upfront commitment.</p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <input id="inqPhone" type="tel" required placeholder="Phone / WhatsApp Number" class="w-full rounded-xl bg-[#09090b] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#c8ff00]" />
-          <select id="inqNiche" class="w-full rounded-xl bg-[#09090b] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#c8ff00]">
-            <option value="Dental / Healthcare">Dental / Healthcare Clinic</option>
-            <option value="Hotel / Banquet / Lawn">Hotel / Banquet / Wedding Lawn</option>
-            <option value="Restaurant / Cafe">Restaurant / Cafe / Bakery</option>
-            <option value="Diagnostic / Pathology Lab">Diagnostic / Pathology Lab</option>
-            <option value="Salon / Bridal / Fashion">Salon / Bridal / Fashion Boutique</option>
-            <option value="Gym / Yoga / Fitness">Gym / Yoga / Fitness Studio</option>
-            <option value="Coaching / Education">Coaching / Institute / Tuition</option>
-            <option value="Real Estate / Interior">Real Estate / Interior Design</option>
-            <option value="Retail / E-Commerce / Other">Retail / Local Brand / Other</option>
-          </select>
-          <select id="inqPlan" class="w-full rounded-xl bg-[#09090b] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#c8ff00]">
-            <option value="Gold (Website + Web SEO)">Gold (Website + Web SEO)</option>
-            <option value="Silver (Website Only)">Silver (Website Only)</option>
-            <option value="Diamond (Search SEO + Website)">Diamond (Search SEO + Website)</option>
-          </select>
+
+        <div class="space-y-2.5 text-xs text-zinc-300 pt-2">
+          <div class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-[#c8ff00]"></span><span>Custom hero &amp; industry layout built for your brand</span></div>
+          <div class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-[#c8ff00]"></span><span>Mobile PageSpeed &amp; Local SEO structure pre-wired</span></div>
+          <div class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-[#c8ff00]"></span><span>Direct WhatsApp walkthrough once ready</span></div>
         </div>
-        <button type="submit" class="w-full py-3.5 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 font-bold text-sm transition shadow-lg shadow-[#c8ff00]/15">
-          Get 24-Hour Free Demo Preview &rarr;
-        </button>
-      </form>
-      <div id="inqSuccess" class="hidden rounded-xl bg-[#c8ff00]/10 border border-[#c8ff00]/40 p-3 text-xs text-[#c8ff00] text-center"></div>
+
+        <div class="pt-3 border-t border-white/10 space-y-3 text-xs">
+          <div class="text-zinc-400">Prefer instant chat?</div>
+          <a href="https://wa.me/916261534327?text=Hi%20LocalLift%20Studio%2C%20I%20would%20like%20a%2024-hour%20free%20sample%20website%20preview." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white font-bold border border-white/15 transition">
+            Chat on WhatsApp (+91 62615 34327) &rarr;
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Form -->
+      <div class="lg:col-span-7 bg-[#070709] border border-white/10 rounded-2xl p-5 sm:p-7 space-y-4">
+        <form id="inquiryForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="inqBiz" class="font-mono-label text-[11px] uppercase tracking-wider text-zinc-400">Business Name</label>
+              <input id="inqBiz" type="text" required placeholder="e.g. SmileCraft Dental" class="w-full rounded-xl bg-[#101116] border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#c8ff00]" />
+            </div>
+            <div class="space-y-1.5">
+              <label for="inqCity" class="font-mono-label text-[11px] uppercase tracking-wider text-zinc-400">City / Region</label>
+              <input id="inqCity" type="text" required placeholder="e.g. Bhopal, Indore, Dubai" class="w-full rounded-xl bg-[#101116] border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#c8ff00]" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="inqPhone" class="font-mono-label text-[11px] uppercase tracking-wider text-zinc-400">Phone / WhatsApp Number</label>
+            <input id="inqPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full rounded-xl bg-[#101116] border border-white/15 px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-[#c8ff00]" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="inqNiche" class="font-mono-label text-[11px] uppercase tracking-wider text-zinc-400">Business Category</label>
+              <select id="inqNiche" class="w-full rounded-xl bg-[#101116] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#c8ff00]">
+                <option value="Dental / Healthcare">Dental / Healthcare Clinic</option>
+                <option value="Hotel / Banquet / Lawn">Hotel / Banquet / Wedding Lawn</option>
+                <option value="Restaurant / Cafe">Restaurant / Cafe / Bakery</option>
+                <option value="Diagnostic / Pathology Lab">Diagnostic / Pathology Lab</option>
+                <option value="Salon / Bridal / Fashion">Salon / Bridal / Fashion Boutique</option>
+                <option value="Gym / Yoga / Fitness">Gym / Yoga / Fitness Studio</option>
+                <option value="Coaching / Education">Coaching / Institute / Tuition</option>
+                <option value="Real Estate / Interior">Real Estate / Interior Design</option>
+                <option value="Retail / E-Commerce / Other">Retail / Local Brand / Other</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <label for="inqPlan" class="font-mono-label text-[11px] uppercase tracking-wider text-zinc-400">Selected Package</label>
+              <select id="inqPlan" class="w-full rounded-xl bg-[#101116] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#c8ff00]">
+                <option value="Gold (Website + Web SEO)">Gold (Website + Web SEO)</option>
+                <option value="Silver (Website Only)">Silver (Website Only)</option>
+                <option value="Diamond (Search SEO + Website)">Diamond (Search SEO + Website)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 font-bold text-sm transition shadow-lg shadow-[#c8ff00]/20">
+            Get 24-Hour Free Demo Preview &rarr;
+          </button>
+        </form>
+        <div id="inqSuccess" class="hidden rounded-xl bg-[#c8ff00]/10 border border-[#c8ff00]/40 p-4 text-xs text-[#c8ff00] text-center space-y-2"></div>
+      </div>
     </div>
   </section>
 
   <!-- Editorial Footer -->
   <footer class="border-t border-white/10 bg-[#050507]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-      <div class="space-y-3 max-w-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <div class="md:col-span-5 space-y-4">
         <div class="flex items-center gap-2.5 font-bold text-white tracking-tight text-lg">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-8 h-8 rounded-lg shrink-0"><rect width="64" height="64" rx="16" fill="#18181b"/><path d="M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z" fill="#faf8f5"/><path d="M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z" fill="#c8ff00"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-8 h-8 rounded-lg shrink-0 ring-1 ring-white/15">
+            <rect width="64" height="64" rx="16" fill="#101116"/>
+            <path d="M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z" fill="#faf8f5"/>
+            <path d="M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z" fill="#c8ff00"/>
+          </svg>
           <span>LocalLift<span class="text-[#c8ff00]">.</span></span>
         </div>
-        <p class="text-xs text-zinc-400 leading-relaxed">
-          Fast, high-converting websites, Cloud Lead DB, and Local Search SEO for local businesses and agencies across India &amp; worldwide.
+        <p class="text-xs text-zinc-400 leading-relaxed max-w-sm">
+          Sub-second websites, Cloud Lead DB, and Local Search SEO for ambitious local businesses and white-label agencies across India &amp; worldwide.
         </p>
-        <div class="flex flex-wrap gap-3 text-[11px] text-zinc-400">
-          <a href="/audit" class="hover:text-white transition">Audit</a>
-          <span>·</span>
-          <a href="/privacy" class="hover:text-white transition">Privacy</a>
-          <span>·</span>
-          <a href="/terms" class="hover:text-white transition">Terms</a>
-          <span>·</span>
-          <a href="/version" class="hover:text-white transition">Status</a>
-        </div>
+        <div class="font-mono-label text-[11px] text-zinc-500">Bhopal &amp; Indore · Serving Global</div>
       </div>
-      <div class="space-y-3 text-xs">
-        <div class="font-mono-label font-bold uppercase tracking-wider text-zinc-400">Contact</div>
+
+      <div class="md:col-span-3 space-y-3 text-xs">
+        <div class="font-mono-label font-bold uppercase tracking-wider text-zinc-400">Explore</div>
+        <ul class="space-y-2 text-zinc-300">
+          <li><a href="#work" class="hover:text-[#c8ff00] transition">6 Live Demos</a></li>
+          <li><a href="/audit" class="hover:text-[#c8ff00] transition">Agency Margin Audit</a></li>
+          <li><a href="/crm" class="hover:text-[#c8ff00] transition">Team CRM Portal</a></li>
+          <li><a href="/version" class="hover:text-[#c8ff00] transition">Deployment Status</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4 space-y-3 text-xs">
+        <div class="font-mono-label font-bold uppercase tracking-wider text-zinc-400">Direct Contact</div>
         <div class="space-y-1.5 text-zinc-400">
-          <div>India · <span class="text-zinc-200 font-medium">Bhopal &amp; Indore · Serving Global</span></div>
           <div>Phone: <a href="tel:+916261534327" class="text-zinc-200 hover:text-white font-medium">+91 62615 34327</a></div>
           <div>Email: <a href="mailto:krishna000627@gmail.com" class="text-zinc-200 hover:text-white font-medium">krishna000627@gmail.com</a></div>
         </div>
-        <a href="https://wa.me/916261534327?text=Hi%20LocalLift%20Studio%2C%20I%20would%20like%20a%2024-hour%20free%20sample%20website%20preview." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 font-bold text-xs transition">
-          Chat on WhatsApp &rarr;
-        </a>
+        <div class="pt-1 flex flex-wrap items-center gap-3">
+          <a href="https://wa.me/916261534327?text=Hi%20LocalLift%20Studio%2C%20I%20would%20like%20a%2024-hour%20free%20sample%20website%20preview." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 font-bold text-xs transition">
+            WhatsApp Studio &rarr;
+          </a>
+        </div>
       </div>
     </div>
-    <div class="border-t border-white/5 py-6 px-4 text-center space-y-2">
-      <div class="text-xs text-zinc-500">© 2026 LocalLift Studio · Built to perform.</div>
-      <div class="text-4xl sm:text-6xl font-bold tracking-tighter text-white/5 select-none">LOCALLIFT</div>
+
+    <div class="border-t border-white/5 py-6 px-4 text-center space-y-3">
+      <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] text-zinc-500">
+        <span>© 2026 LocalLift Studio · Built to perform.</span>
+        <span>·</span>
+        <a href="/privacy" class="hover:text-zinc-300 transition">Privacy</a>
+        <span>·</span>
+        <a href="/terms" class="hover:text-zinc-300 transition">Terms</a>
+      </div>
+      <div class="text-5xl sm:text-7xl font-bold tracking-tighter text-white/[0.04] select-none leading-none">LOCALLIFT STUDIO</div>
     </div>
   </footer>
 
+  <a href="#top" id="backTopBtn" class="hidden fixed right-4 bottom-4 z-40 px-4 py-2 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 text-xs font-bold shadow-xl transition">&uarr; Top</a>
+
   <script>
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+    }
+
+    // Smooth Anchor Scroll
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener("click", (e) => {
         const hash = anchor.getAttribute("href");
@@ -560,11 +955,13 @@
       });
     });
 
+    // Interactive Demo Switcher
     const DEMOS = {
       dental: {
         url: "/demos/dental/",
         urlText: "locallift-psi.vercel.app/demos/dental/",
         badge: "Concept · Featured",
+        kpi: "99 PageSpeed",
         title: "SmileCraft Dental & Implant Studio",
         desc: "Built to convert Google Maps visitors into booked appointments with treatment tabs, doctor credentials, and cloud-backed appointment scheduling.",
         img: "assets/dental.jpg",
@@ -574,6 +971,7 @@
         url: "/demos/hotel/",
         urlText: "locallift-psi.vercel.app/demos/hotel/",
         badge: "Hotels & Marriage Gardens",
+        kpi: "0% OTA Fee",
         title: "The Royal Courtyard Hotel & Lawn",
         desc: "Designed for direct room and wedding inquiries so properties save 15–25% on third-party OTA commissions.",
         img: "assets/hotel.jpg",
@@ -583,8 +981,9 @@
         url: "/demos/restaurant/",
         urlText: "locallift-psi.vercel.app/demos/restaurant/",
         badge: "Restaurants & Cafes",
+        kpi: "Instant Table Sync",
         title: "Saffron & Ember Kitchen",
-        desc: "Digital menu with Veg-Only filter & party catering.\nInstant table booking with zero commission fees.",
+        desc: "Digital menu with Veg-Only filter & party catering. Instant table booking with zero commission fees.",
         img: "assets/restaurant.jpg",
         bullets: ["✓ Category-Filtered Digital Menu", "✓ Veg-Only Toggle & Chef Specials", "✓ Table Reservation & Catering Inquiry"]
       },
@@ -592,6 +991,7 @@
         url: "/demos/lab/",
         urlText: "locallift-psi.vercel.app/demos/lab/",
         badge: "Diagnostic & Pathology Labs",
+        kpi: "30s Home Booking",
         title: "Precision Diagnostics & Imaging",
         desc: "Helps patients search tests, book home sample collection in 30 seconds, and trust your NABL-grade equipment.",
         img: "assets/lab.jpg",
@@ -601,6 +1001,7 @@
         url: "/demos/salon/",
         urlText: "locallift-psi.vercel.app/demos/salon/",
         badge: "Salons & Bridal Studios",
+        kpi: "Zero Middleman",
         title: "GlowCraft Salon & Bridal Studio",
         desc: "Showcases your hair, skin, and bridal rate card with instant online slot booking and zero middleman fees.",
         img: "assets/salon.jpg",
@@ -610,6 +1011,7 @@
         url: "/demos/fitness/",
         urlText: "locallift-psi.vercel.app/demos/fitness/",
         badge: "Gyms, Yoga & Fitness",
+        kpi: "3-Day Trial Flow",
         title: "IronPulse Gym & Yoga Studio",
         desc: "Converts local fitness searches into 3-day trial pass activations and transparent quarterly memberships.",
         img: "assets/fitness.jpg",
@@ -617,28 +1019,70 @@
       }
     };
 
+    function selectDemo(key) {
+      const d = DEMOS[key];
+      if (!d) return;
+
+      document.querySelectorAll(".demo-tab").forEach((b) => {
+        const active = b.getAttribute("data-demo") === key;
+        b.className = active
+          ? "demo-tab px-4 py-2 rounded-full text-xs font-bold bg-[#c8ff00] text-zinc-950 transition"
+          : "demo-tab px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 transition";
+      });
+
+      document.querySelectorAll(".demo-mini").forEach((c) => {
+        const active = c.getAttribute("data-demo-card") === key;
+        c.className = active
+          ? "demo-mini text-left rounded-2xl p-2.5 border border-[#c8ff00] bg-[#12141a] transition group"
+          : "demo-mini text-left rounded-2xl p-2.5 border border-white/10 bg-[#0d0e12] hover:border-white/30 transition group";
+      });
+
+      const imgEl = document.getElementById("demoImg");
+      const skelEl = document.getElementById("demoSkeleton");
+      if (skelEl) skelEl.classList.remove("opacity-0");
+      imgEl.classList.add("opacity-0");
+      imgEl.src = d.img;
+
+      document.getElementById("demoLink").href = d.url;
+      document.getElementById("demoImgLink").href = d.url;
+      document.getElementById("demoUrlBar").textContent = d.urlText;
+      document.getElementById("demoBadge").textContent = d.badge;
+      document.getElementById("demoKpi").textContent = d.kpi;
+      document.getElementById("demoTitle").textContent = d.title;
+      document.getElementById("demoDesc").textContent = d.desc;
+      document.getElementById("demoBullets").innerHTML = d.bullets.map((x, idx) => `<li class="${idx === 0 ? "pt-2" : ""}">${x}</li>`).join("");
+    }
+
     document.querySelectorAll(".demo-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".demo-tab").forEach((b) => {
-          b.className = "demo-tab px-4 py-1.5 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-zinc-300 border border-white/15 transition";
-        });
-        btn.className = "demo-tab px-4 py-1.5 rounded-full text-xs font-bold bg-[#c8ff00] text-zinc-950 transition";
-        const d = DEMOS[btn.getAttribute("data-demo")];
-        const imgEl = document.getElementById("demoImg");
-        const skelEl = document.getElementById("demoSkeleton");
-        if (skelEl) skelEl.classList.remove("opacity-0");
-        imgEl.classList.add("opacity-0");
-        imgEl.src = d.img;
-        document.getElementById("demoLink").href = d.url;
-        document.getElementById("demoImgLink").href = d.url;
-        document.getElementById("demoUrlBar").textContent = d.urlText;
-        document.getElementById("demoBadge").textContent = d.badge;
-        document.getElementById("demoTitle").textContent = d.title;
-        document.getElementById("demoDesc").textContent = d.desc;
-        document.getElementById("demoBullets").innerHTML = d.bullets.map((x) => `<li>${x}</li>`).join("");
+      btn.addEventListener("click", () => selectDemo(btn.getAttribute("data-demo")));
+    });
+    document.querySelectorAll(".demo-mini").forEach((card) => {
+      card.addEventListener("click", () => selectDemo(card.getAttribute("data-demo-card")));
+    });
+    document.querySelectorAll("[data-jump-demo]").forEach((jump) => {
+      jump.addEventListener("click", () => {
+        selectDemo(jump.getAttribute("data-jump-demo"));
       });
     });
 
+    // Desktop / Mobile Frame Toggle
+    const browserFrame = document.getElementById("demoBrowserFrame");
+    const viewDesktopBtn = document.getElementById("viewDesktopBtn");
+    const viewMobileBtn = document.getElementById("viewMobileBtn");
+    if (browserFrame && viewDesktopBtn && viewMobileBtn) {
+      viewDesktopBtn.addEventListener("click", () => {
+        browserFrame.classList.remove("demo-viewport-mobile");
+        viewDesktopBtn.className = "px-2 py-0.5 rounded bg-white/10 text-white font-mono-label text-[10px] font-bold";
+        viewMobileBtn.className = "px-2 py-0.5 rounded text-zinc-400 hover:text-white font-mono-label text-[10px]";
+      });
+      viewMobileBtn.addEventListener("click", () => {
+        browserFrame.classList.add("demo-viewport-mobile");
+        viewMobileBtn.className = "px-2 py-0.5 rounded bg-[#c8ff00] text-zinc-950 font-mono-label text-[10px] font-bold";
+        viewDesktopBtn.className = "px-2 py-0.5 rounded text-zinc-400 hover:text-white font-mono-label text-[10px]";
+      });
+    }
+
+    // Demo Image Loader
     (function wireDemoLoader() {
       const imgEl = document.getElementById("demoImg");
       const skelEl = document.getElementById("demoSkeleton");
@@ -657,6 +1101,7 @@
       if (imgEl.complete && imgEl.naturalWidth > 0) reveal();
     })();
 
+    // Pricing Plan Selection -> Contact Form
     document.querySelectorAll(".plan-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const chosen = btn.getAttribute("data-select-plan");
@@ -666,7 +1111,7 @@
           banner.textContent = "✓ Selected: " + chosen;
           banner.classList.remove("hidden");
         }
-        const contactBox = document.querySelector("#contact > div");
+        const contactBox = document.getElementById("contactCard");
         if (contactBox) {
           contactBox.classList.add("ring-2", "ring-[#c8ff00]");
           setTimeout(() => contactBox.classList.remove("ring-2", "ring-[#c8ff00]"), 1800);
@@ -676,18 +1121,64 @@
       });
     });
 
+    // Dual-Mode ROI & Agency Margin Estimator
+    const modeBizBtn = document.getElementById("modeBizBtn");
+    const modeAgencyBtn = document.getElementById("modeAgencyBtn");
+    const bizPanel = document.getElementById("bizEstimatorPanel");
+    const agencyPanel = document.getElementById("agencyEstimatorPanel");
+
+    if (modeBizBtn && modeAgencyBtn && bizPanel && agencyPanel) {
+      modeBizBtn.addEventListener("click", () => {
+        bizPanel.classList.remove("hidden");
+        agencyPanel.classList.add("hidden");
+        modeBizBtn.className = "px-4 py-1.5 rounded-full bg-[#c8ff00] text-zinc-950 text-xs font-bold transition";
+        modeAgencyBtn.className = "px-4 py-1.5 rounded-full text-zinc-400 hover:text-white text-xs font-semibold transition";
+      });
+      modeAgencyBtn.addEventListener("click", () => {
+        agencyPanel.classList.remove("hidden");
+        bizPanel.classList.add("hidden");
+        modeAgencyBtn.className = "px-4 py-1.5 rounded-full bg-[#c8ff00] text-zinc-950 text-xs font-bold transition";
+        modeBizBtn.className = "px-4 py-1.5 rounded-full text-zinc-400 hover:text-white text-xs font-semibold transition";
+      });
+    }
+
     const ticketSlider = document.getElementById("ticketSlider");
     const leadsSlider = document.getElementById("leadsSlider");
     function updateROI() {
       const t = Number(ticketSlider.value);
       const l = Number(leadsSlider.value);
+      const lift = t * l;
       document.getElementById("ticketVal").textContent = "₹" + t.toLocaleString("en-IN");
       document.getElementById("leadsVal").textContent = l + " inquiries/mo";
-      document.getElementById("roiOutput").textContent = "₹" + (t * l).toLocaleString("en-IN") + " / mo";
+      document.getElementById("roiOutput").textContent = "₹" + lift.toLocaleString("en-IN") + " / mo";
+      const days = Math.max(1, Math.round((14999 / Math.max(1, lift)) * 30));
+      document.getElementById("roiPaybackNote").textContent =
+        days <= 30
+          ? `Pays back a full Diamond Search SEO setup in ~${days} days.`
+          : `Pays back a Gold Website + SEO setup in ~${Math.max(1, Math.round((8999 / Math.max(1, lift)) * 30))} days.`;
     }
     ticketSlider.addEventListener("input", updateROI);
     leadsSlider.addEventListener("input", updateROI);
+    updateROI();
 
+    const agBuildsHome = document.getElementById("agBuildsHome");
+    const agPriceHome = document.getElementById("agPriceHome");
+    function updateAgencyHome() {
+      const builds = Number(agBuildsHome.value);
+      const price = Number(agPriceHome.value);
+      const net = Math.max(0, price - 5000);
+      const total = builds * net;
+      const pct = Math.round((net / price) * 100);
+      document.getElementById("agBuildsHomeVal").textContent = builds + (builds === 1 ? " build/mo" : " builds/mo");
+      document.getElementById("agPriceHomeVal").textContent = "₹" + price.toLocaleString("en-IN");
+      document.getElementById("agProfitHomeOut").textContent = "₹" + total.toLocaleString("en-IN") + " / mo";
+      document.getElementById("agMarginHomeNote").textContent = `${pct}% pure margin · ₹${net.toLocaleString("en-IN")} net per build.`;
+    }
+    agBuildsHome.addEventListener("input", updateAgencyHome);
+    agPriceHome.addEventListener("input", updateAgencyHome);
+    updateAgencyHome();
+
+    // Inquiry Form Submission (/api/inquiries + localStorage fallback)
     document.getElementById("inquiryForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const biz = document.getElementById("inqBiz").value.trim();
@@ -717,18 +1208,29 @@
         } catch (ex) {}
       }
       const box = document.getElementById("inqSuccess");
-      box.textContent = `Thank you! Preview request saved for ${biz} (${plan}). LocalLift Studio will send your tailored sample within 24 hours.`;
+      const waMsg = encodeURIComponent(`Hi LocalLift Studio, I requested a 24h preview for ${biz} (${city}) — ${niche}, Plan: ${plan}. Phone: ${phone}`);
+      box.innerHTML = "";
+      const p = document.createElement("div");
+      p.textContent = `Thank you! Preview request saved for ${biz} (${plan}). LocalLift Studio will send your tailored sample within 24 hours.`;
+      const waLink = document.createElement("a");
+      waLink.href = `https://wa.me/916261534327?text=${waMsg}`;
+      waLink.target = "_blank";
+      waLink.rel = "noopener noreferrer";
+      waLink.className = "inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#c8ff00] text-zinc-950 font-bold text-[11px] hover:bg-[#d9ff4d] transition";
+      waLink.textContent = "Fast-Track on WhatsApp →";
+      box.appendChild(p);
+      box.appendChild(waLink);
       box.classList.remove("hidden");
       e.target.reset();
       btn.disabled = false;
       btn.textContent = origText;
     });
 
+    // Back-to-top button
     window.addEventListener("scroll", () => {
       const b = document.getElementById("backTopBtn");
       if (b) b.classList.toggle("hidden", window.scrollY < 500);
     });
   </script>
-  <a href="#top" id="backTopBtn" class="hidden fixed right-4 bottom-4 z-40 px-4 py-2 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 text-xs font-bold shadow-lg transition">&uarr; Top</a>
 </body>
 </html>
