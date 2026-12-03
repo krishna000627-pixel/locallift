@@ -3,45 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070709'/%3E%3Cpath d='M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z' fill='%23faf8f5'/%3E%3Cpath d='M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z' fill='%23c8ff00'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z' fill='%23f8fafc'/%3E%3Cpath d='M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z' fill='%2310b981'/%3E%3C/svg%3E" />
   <title>Terms of Service | LocalLift Studio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
-      font-family: 'Space Grotesk', system-ui, sans-serif;
-      background-color: #070709;
-      color: #faf8f5;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #09090b;
+      background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.10), transparent 45%);
     }
-    .font-mono-label { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
   </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col selection:bg-[#c8ff00] selection:text-zinc-950">
-  <header class="sticky top-0 z-30 bg-[#070709]/85 backdrop-blur-xl border-b border-white/10">
+<body class="text-slate-200 antialiased min-h-screen flex flex-col">
+  <nav class="sticky top-0 z-30 bg-[#09090b]/85 backdrop-blur-xl border-b border-white/10">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center">
-      <a href="/" class="flex items-center gap-2.5 font-bold text-white text-sm sm:text-base tracking-tight">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-8 h-8 rounded-lg shrink-0 ring-1 ring-white/15">
-          <rect width="64" height="64" rx="16" fill="#101116"/>
-          <path d="M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z" fill="#faf8f5"/>
-          <path d="M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z" fill="#c8ff00"/>
-        </svg>
-        <span>&larr; LocalLift<span class="text-[#c8ff00]">.</span></span>
+      <a href="/" class="flex items-center gap-2.5 font-extrabold text-white text-sm sm:text-base">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" class="w-8 h-8 rounded-lg shrink-0"><defs><linearGradient id="termLogo" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#10b981"/><stop offset="55%" stop-color="#34d399"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1220"/><path d="M16 18 L24 14 L24 40 L35 40 L32 48 L16 48 Z" fill="#f8fafc"/><path d="M31 24 L39 16 L48 25 L43 29 L39 25 L39 40 L50 40 L47 48 L31 48 Z" fill="url(#termLogo)"/></svg>
+        <span>&larr; LocalLift <span class="text-[#c8ff00]">Studio</span></span>
       </a>
-      <a href="/#contact" class="px-4 py-2 rounded-full bg-[#c8ff00] hover:bg-[#d9ff4d] text-zinc-950 text-xs font-bold transition">Get Free Preview</a>
+      <a href="/#contact" class="px-4 py-2 rounded-xl bg-[#c8ff00] hover:bg-[#d9ff4d] text-slate-950 text-xs font-extrabold transition">Get Free Preview</a>
     </div>
-  </header>
-  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-14">
-    <div class="rounded-3xl bg-[#101116] border border-white/10 p-6 sm:p-10 space-y-6 shadow-2xl">
-      <span class="inline-block px-3 py-1 rounded-full bg-[#c8ff00]/10 text-[#c8ff00] font-mono-label text-[11px] font-bold border border-[#c8ff00]/30">LEGAL · TERMS</span>
-      <h1 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Terms of Service</h1>
-      <p class="text-sm text-zinc-300 leading-relaxed">
-        Silver, Gold, and Diamond packages are one-time setup engagements (50% advance on preview approval, 50% prior to custom domain handover). Clients retain 100% ownership of their custom domain and deployed website assets.
-      </p>
-      <div class="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400 font-mono-label">
-        <span>krishna000627@gmail.com · +91 62615 34327</span>
-        <a href="/privacy" class="text-[#c8ff00] hover:underline font-bold">Privacy Policy &rarr;</a>
+  </nav>
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-12">
+    <div class="bg-slate-900/70 backdrop-blur rounded-2xl border border-white/10 p-6 sm:p-8 space-y-5 shadow-2xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-[#c8ff00] text-[11px] font-bold border border-[#c8ff00]/30">Legal · Terms</span>
+      <h1 class="text-3xl font-black text-white">Terms of Service</h1>
+      <p class="text-sm text-slate-300 leading-relaxed">Silver, Gold, and Diamond packages are one-time setup engagements (50% advance on preview approval, 50% prior to custom domain handover). Clients retain 100% ownership of their custom domain and deployed website assets.</p>
+      <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <span>Contact: krishna000627@gmail.com · +91 62615 34327</span>
+        <a href="/privacy" class="text-[#c8ff00] hover:underline font-semibold">Privacy Policy &rarr;</a>
       </div>
     </div>
   </main>
